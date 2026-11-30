@@ -1,4 +1,5 @@
-/* Lógica del recorrido: bienvenida → tres piezas (cada una cuenta una sola vez) → cierre → reinicio. */
+/* Lógica del recorrido: bienvenida → tres piezas (cada una cuenta una sola vez) → cierre → reinicio.
+ * Al seleccionar una pieza, vuela al escenario central, su ficha aparece debajo y una voz la narra. */
 
 AFRAME.registerComponent('museo', {
   init() {
@@ -6,6 +7,8 @@ AFRAME.registerComponent('museo', {
     this.iniciado = false;
     this.silencio = false;
     this.audioListo = false;
+    this.activa = null;
+    this.cierreMostrado = false;
 
     const escena = this.el;
     const cargar = fetch('assets/contenido.json').then(r => r.json());
@@ -46,6 +49,7 @@ AFRAME.registerComponent('museo', {
     if (this.audioListo) return;
     this.audioListo = true;
     document.getElementById('ambiente').components.sound.playSound();
+    if (this.contenido && !this.iniciado) this.narrar('bienvenida');
   },
 
   preparar(c) {
@@ -56,16 +60,14 @@ AFRAME.registerComponent('museo', {
       p.el.addEventListener('pieza-seleccionada', e => this.seleccionar(e.detail.id));
     }
 
-    document.getElementById('panel-bienvenida').setAttribute('panel', {
-      titulo: c.bienvenida.titulo, texto: c.bienvenida.texto
-    });
+    document.getElementById('panel-bienvenida').setAttribute('panel', { titulo: c.bienvenida.titulo, texto: c.bienvenida.texto });
     document.getElementById('btn-comenzar').setAttribute('boton', 'texto', c.bienvenida.boton);
-    document.getElementById('panel-cierre').setAttribute('panel', {
-      titulo: c.cierre.titulo, texto: c.cierre.texto
-    });
+    document.getElementById('panel-cierre').setAttribute('panel', { titulo: c.cierre.titulo, texto: c.cierre.texto });
     document.getElementById('btn-otra-vez').setAttribute('boton', 'texto', c.cierre.boton);
     document.getElementById('btn-reiniciar').setAttribute('boton', 'texto', c.controles.reiniciar);
 
+    this.ficha = document.getElementById('ficha');
+    this.aroEscenario = document.getElementById('aro-escenario');
     this.btnComenzar = document.getElementById('btn-comenzar');
     this.btnOtraVez = document.getElementById('btn-otra-vez');
     this.btnComenzar.addEventListener('click', () => this.comenzar());
@@ -73,9 +75,15 @@ AFRAME.registerComponent('museo', {
     document.getElementById('btn-reiniciar').addEventListener('click', () => this.reiniciar());
     document.getElementById('btn-sonido').addEventListener('click', () => this.alternarSonido());
 
+    // Al terminar la narración de la última pieza nueva aparece el cierre
+    for (const v of document.querySelectorAll('.voz')) {
+      v.addEventListener('sound-ended', () => this.revisarCierre());
+    }
+
     this.clic(document.getElementById('btn-reiniciar'), true);
     this.clic(document.getElementById('btn-sonido'), true);
     this.mostrarBienvenida();
+    if (this.audioListo) this.narrar('bienvenida');
   },
 
   /* Activa o desactiva que el rayo pueda seleccionar un elemento. */
@@ -91,8 +99,26 @@ AFRAME.registerComponent('museo', {
     if (s) { s.stopSound(); s.playSound(); }
   },
 
+  callar() {
+    clearTimeout(this.temporizadorVoz);
+    for (const v of document.querySelectorAll('.voz')) {
+      const s = v.components.sound;
+      if (s) s.stopSound();
+    }
+    this.narrando = null;
+  },
+
+  narrar(clave, retraso = 0) {
+    this.callar();
+    this.temporizadorVoz = setTimeout(() => {
+      this.narrando = clave;
+      this.sonar('voz-' + clave);
+    }, retraso);
+  },
+
   mostrarBienvenida() {
     this.iniciado = false;
+    this.cierreMostrado = false;
     document.getElementById('bienvenida').object3D.visible = true;
     document.getElementById('cierre').object3D.visible = false;
     this.clic(this.btnComenzar, true);
@@ -103,6 +129,7 @@ AFRAME.registerComponent('museo', {
 
   comenzar() {
     this.desbloquearAudio();
+    this.callar();
     this.sonar('sfx-clic');
     this.iniciado = true;
     document.getElementById('bienvenida').object3D.visible = false;
@@ -111,34 +138,67 @@ AFRAME.registerComponent('museo', {
   },
 
   seleccionar(id) {
-    if (!this.iniciado) return;
-    for (const p of this.piezas) {
-      if (p.data.id === id) p.activar(); else p.ocultarFicha();
-    }
+    if (!this.iniciado || this.cierreMostrado) return;
+    const pieza = this.piezas.find(p => p.data.id === id);
+    if (this.activa === pieza) return; // ya está en el centro
+    if (this.activa) this.activa.regresar();
+    this.activa = pieza;
+
+    const destino = new THREE.Vector3();
+    document.getElementById('escenario').object3D.getWorldPosition(destino);
+    destino.y -= 0.2;
+    pieza.volarAlCentro(destino);
+    this.aroEscenario.setAttribute('material', { color: pieza.data.color, emissive: pieza.data.color });
+    this.aroEscenario.object3D.visible = true;
+
+    // La ficha aparece debajo del modelo cuando termina de llegar, y la voz la lee
+    this.ficha.object3D.visible = false;
+    clearTimeout(this.temporizadorFicha);
+    this.temporizadorFicha = setTimeout(() => {
+      this.ficha.setAttribute('panel', { titulo: pieza.info.titulo, subtitulo: pieza.info.subtitulo, texto: pieza.info.texto, acento: pieza.data.color });
+      this.ficha.object3D.visible = true;
+    }, 1100);
+    this.narrar(id, 1300);
+
     // Cada pieza cuenta una sola vez: el Set ignora selecciones repetidas
-    if (this.visitados.has(id)) return;
-    this.visitados.add(id);
-    this.actualizarProgreso();
-    if (this.visitados.size === this.piezas.length) {
-      clearTimeout(this.temporizador);
-      this.temporizador = setTimeout(() => this.mostrarCierre(), 2600);
+    if (!this.visitados.has(id)) {
+      this.visitados.add(id);
+      this.actualizarProgreso();
     }
+  },
+
+  revisarCierre() {
+    if (this.cierreMostrado || this.visitados.size !== this.piezas.length) return;
+    if (!this.activa || this.narrando !== this.activa.data.id) return;
+    this.narrando = null;
+    setTimeout(() => this.mostrarCierre(), 700);
   },
 
   mostrarCierre() {
-    if (this.visitados.size !== this.piezas.length) return;
-    for (const p of this.piezas) p.ocultarFicha();
+    if (this.cierreMostrado || this.visitados.size !== this.piezas.length) return;
+    this.cierreMostrado = true;
+    if (this.activa) this.activa.regresar();
+    this.activa = null;
+    this.ficha.object3D.visible = false;
+    this.aroEscenario.object3D.visible = false;
+    for (const p of this.piezas) p.seleccionable(false);
     document.getElementById('cierre').object3D.visible = true;
     this.clic(this.btnOtraVez, true);
     this.sonar('sfx-cierre');
+    this.narrar('cierre', 1800);
   },
 
   reiniciar() {
-    clearTimeout(this.temporizador);
+    clearTimeout(this.temporizadorFicha);
+    this.callar();
     this.sonar('sfx-clic');
     this.visitados.clear();
+    this.activa = null;
+    this.ficha.object3D.visible = false;
+    this.aroEscenario.object3D.visible = false;
     for (const p of this.piezas) p.restablecer();
     this.mostrarBienvenida();
+    this.narrar('bienvenida', 600);
   },
 
   alternarSonido() {

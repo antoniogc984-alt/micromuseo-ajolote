@@ -163,70 +163,6 @@ AFRAME.registerComponent('boton', {
   }
 });
 
-/* Mural de los canales de Xochimilco dibujado por código (sin imágenes externas). */
-AFRAME.registerComponent('mural', {
-  schema: { ancho: { default: 5.0 }, alto: { default: 1.7 } },
-  init() {
-    const { canvas, ctx, textura } = planoCanvas(this.el, this.data.ancho, this.data.alto);
-    const W = canvas.width, H = canvas.height;
-    const cielo = ctx.createLinearGradient(0, 0, 0, H * 0.55);
-    cielo.addColorStop(0, '#8FD3E8');
-    cielo.addColorStop(1, '#FCE9C8');
-    ctx.fillStyle = cielo;
-    ctx.fillRect(0, 0, W, H);
-    // volcanes al fondo
-    ctx.fillStyle = '#9DB7C4';
-    ctx.beginPath();
-    ctx.moveTo(W * 0.05, H * 0.55); ctx.lineTo(W * 0.2, H * 0.22); ctx.lineTo(W * 0.24, H * 0.24);
-    ctx.lineTo(W * 0.38, H * 0.55); ctx.moveTo(W * 0.55, H * 0.55); ctx.lineTo(W * 0.72, H * 0.28);
-    ctx.lineTo(W * 0.9, H * 0.55); ctx.fill();
-    ctx.fillStyle = '#FFFFFF';
-    ctx.beginPath();
-    ctx.moveTo(W * 0.185, H * 0.26); ctx.lineTo(W * 0.2, H * 0.22); ctx.lineTo(W * 0.24, H * 0.24);
-    ctx.lineTo(W * 0.255, H * 0.28); ctx.fill();
-    // agua del canal
-    const agua = ctx.createLinearGradient(0, H * 0.55, 0, H);
-    agua.addColorStop(0, '#3AA6A0');
-    agua.addColorStop(1, '#1D5F63');
-    ctx.fillStyle = agua;
-    ctx.fillRect(0, H * 0.55, W, H * 0.45);
-    // chinampas con ahuejotes (árboles altos y delgados)
-    const chinampa = (x0, x1, y) => {
-      ctx.fillStyle = '#5E8C3A';
-      ctx.fillRect(x0, y, x1 - x0, H * 0.045);
-      for (let x = x0 + 30; x < x1 - 20; x += 55 + ((x * 7) % 30)) {
-        const alto = H * (0.2 + ((x * 13) % 10) / 100);
-        ctx.fillStyle = '#3F6E2A';
-        ctx.beginPath();
-        ctx.ellipse(x, y - alto / 2, 16, alto / 2, 0, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    };
-    chinampa(0, W * 0.32, H * 0.53);
-    chinampa(W * 0.62, W, H * 0.53);
-    // reflejos
-    ctx.strokeStyle = 'rgba(255,255,255,0.35)';
-    ctx.lineWidth = 4;
-    for (let i = 0; i < 40; i++) {
-      const x = (i * 397) % W, y = H * 0.62 + ((i * 131) % (H * 0.35));
-      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 40 + (i % 5) * 12, y); ctx.stroke();
-    }
-    // trajinera lejana
-    ctx.fillStyle = '#C0392B';
-    ctx.fillRect(W * 0.44, H * 0.6, W * 0.12, H * 0.035);
-    ctx.fillStyle = '#F2C14E';
-    ctx.fillRect(W * 0.455, H * 0.5, W * 0.09, H * 0.025);
-    ctx.fillStyle = '#5B3A29';
-    ctx.fillRect(W * 0.46, H * 0.525, 6, H * 0.075);
-    ctx.fillRect(W * 0.535, H * 0.525, 6, H * 0.075);
-    // marco
-    ctx.strokeStyle = '#2E7D7A';
-    ctx.lineWidth = 18;
-    ctx.strokeRect(9, 9, W - 18, H - 18);
-    textura.needsUpdate = true;
-  }
-});
-
 /* Vibración breve del control al seleccionar algo con el gatillo. */
 AFRAME.registerComponent('vibrar', {
   init() {
@@ -243,13 +179,114 @@ AFRAME.registerComponent('vibrar', {
   }
 });
 
-/* Una pieza del museo: pedestal, aro indicador, ficha, modelo y sonido espacial. */
+
+/* Crea un elemento A-Frame con atributos y lo agrega al padre. */
+function crearEl(padre, tag, attrs) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  padre.appendChild(e);
+  return e;
+}
+
+/* La sala: piso de duela, muros de aplanado con cenefa de talavera, vigas de madera,
+ * ventana a Xochimilco, cuadros informativos y plantas. Todo con texturas repetibles. */
+AFRAME.registerComponent('sala', {
+  schema: {
+    ancho: { default: 10 },
+    fondo: { default: 10 },
+    alto: { default: 4 },
+    zFrente: { default: 3 }
+  },
+
+  init() {
+    const { ancho: W, fondo: D, alto: H, zFrente: zf } = this.data;
+    const el = this.el;
+    const zc = zf - D / 2, zAtras = zf - D;
+    const muro = (w, h) => `src: #t-muro; normalMap: #t-muro-n; repeat: ${w / 2} ${h / 2}; normalTextureRepeat: ${w / 2} ${h / 2}; normalScale: 0.6 0.6; roughness: 0.95`;
+    const madera = (u, v) => `src: #t-piso; repeat: ${u} ${v}; color: #C9A27E; roughness: 0.7`;
+
+    // Piso y alfombra bajo las piezas
+    crearEl(el, 'a-plane', { width: W, height: D, rotation: '-90 0 0', position: `0 0 ${zc}`,
+      material: `src: #t-piso; normalMap: #t-piso-n; repeat: ${W / 2.5} ${D / 2.5}; normalTextureRepeat: ${W / 2.5} ${D / 2.5}; roughness: 0.65` });
+    crearEl(el, 'a-plane', { width: 6.2, height: 3.6, rotation: '-90 0 0', position: '0 0.004 -2.1',
+      material: 'src: #t-alfombra; normalMap: #t-alfombra-n; repeat: 3 1.8; normalTextureRepeat: 3 1.8; roughness: 1' });
+
+    // Techo con vigas
+    crearEl(el, 'a-plane', { width: W, height: D, rotation: '90 0 0', position: `0 ${H} ${zc}`, material: 'color: #F3EEE4; roughness: 1' });
+    for (let z = zf - 0.7; z > zAtras; z -= 1.4) {
+      crearEl(el, 'a-box', { width: W, height: 0.22, depth: 0.16, position: `0 ${H - 0.11} ${z}`, material: madera(W / 2, 0.2) });
+    }
+
+    // Muros con cenefa de talavera (1 m) y moldura
+    const paredes = [
+      { pos: `0 ${H / 2} ${zAtras}`, rot: '0 0 0', largo: W },
+      { pos: `0 ${H / 2} ${zf}`, rot: '0 180 0', largo: W },
+      { pos: `${-W / 2} ${H / 2} ${zc}`, rot: '0 90 0', largo: D },
+      { pos: `${W / 2} ${H / 2} ${zc}`, rot: '0 -90 0', largo: D }
+    ];
+    for (const p of paredes) {
+      const pared = crearEl(el, 'a-entity', { position: p.pos, rotation: p.rot });
+      crearEl(pared, 'a-plane', { width: p.largo, height: H, material: muro(p.largo, H) });
+      crearEl(pared, 'a-plane', { width: p.largo, height: 1.0, position: `0 ${0.5 - H / 2} 0.01`,
+        material: `src: #t-talavera; repeat: ${p.largo / 0.5} 2; roughness: 0.35` });
+      crearEl(pared, 'a-box', { width: p.largo, height: 0.06, depth: 0.05, position: `0 ${1.03 - H / 2} 0.025`, material: 'color: #1F4E8C; roughness: 0.5' });
+      crearEl(pared, 'a-box', { width: p.largo, height: 0.12, depth: 0.04, position: `0 ${0.06 - H / 2} 0.02`, material: madera(p.largo / 2, 0.1) });
+    }
+
+    // Ventana a los canales de Xochimilco (foto) con marco y parteluces de madera
+    const ventana = crearEl(el, 'a-entity', { position: `0 2.3 ${zAtras + 0.02}` });
+    const vw = 4.45, vh = 2.5;
+    crearEl(ventana, 'a-image', { src: '#t-ventana', width: vw, height: vh, material: 'shader: flat' });
+    const marco = 'color: #6B4A33; roughness: 0.6';
+    crearEl(ventana, 'a-box', { width: vw + 0.24, height: 0.12, depth: 0.12, position: `0 ${vh / 2 + 0.06} 0.04`, material: marco });
+    crearEl(ventana, 'a-box', { width: vw + 0.4, height: 0.1, depth: 0.22, position: `0 ${-vh / 2 - 0.05} 0.09`, material: marco });
+    for (const s of [-1, 1]) {
+      crearEl(ventana, 'a-box', { width: 0.12, height: vh + 0.12, depth: 0.12, position: `${s * (vw / 2 + 0.06)} 0 0.04`, material: marco });
+    }
+    crearEl(ventana, 'a-box', { width: 0.05, height: vh, depth: 0.05, position: '0 0 0.02', material: marco });
+    crearEl(ventana, 'a-box', { width: vw, height: 0.05, depth: 0.05, position: `0 ${vh / 6} 0.02`, material: marco });
+    crearEl(el, 'a-entity', { position: `0 3.8 ${zAtras + 0.03}`,
+      panel: 'ancho: 4.6; alto: 0.3; titulo: MICROMUSEO DEL AJOLOTE; fondo: transparente; colorTitulo: #1F4E8C; tamTitulo: 200; alinear: center' });
+
+    // Cuadros informativos en los muros laterales
+    crearEl(el, 'a-entity', { position: `${-W / 2 + 0.03} 2.25 -2.6`, rotation: '0 90 0',
+      panel: 'ancho: 1.7; alto: 0.95; titulo: Axolotl; subtitulo: «monstruo de agua» en náhuatl; tamTitulo: 90; tamTexto: 48; acento: #F6B3C2; texto: Endémico del Valle de México; hoy sobrevive en Xochimilco. Vive de 10 a 15 años y mide hasta 30 cm.' });
+    crearEl(el, 'a-entity', { position: `${W / 2 - 0.03} 2.25 -2.6`, rotation: '0 -90 0',
+      panel: 'ancho: 1.7; alto: 0.95; titulo: En peligro crítico; subtitulo: Lista Roja de la UICN; tamTitulo: 80; tamTexto: 48; acento: #F2C14E; texto: En 1998 había unos 6000 por km²; en 2014, menos de 36. Cuidar el agua es la clave.' });
+
+    // Plantas en macetas de barro
+    for (const [x, z, s] of [[-4.2, -5.2, 1.2], [4.2, -5.2, 1.2], [-2.9, -5.5, 0.9], [2.9, -5.5, 0.9], [-4.3, 1.9, 1.1], [4.3, 1.9, 1.1], [-4.3, -1.0, 0.8], [4.3, -1.0, 0.8]]) {
+      crearEl(el, 'a-entity', { planta: '', position: `${x} 0 ${z}`, scale: `${s} ${s} ${s}`, rotation: `0 ${(x * 37 + z * 11) % 360} 0` });
+    }
+  }
+});
+
+/* Planta de interior en maceta de barro (geometría sencilla para VR móvil). */
+AFRAME.registerComponent('planta', {
+  init() {
+    const el = this.el;
+    crearEl(el, 'a-cylinder', { radius: 0.22, 'radius-bottom': 0.16, height: 0.42, position: '0 0.21 0', 'segments-radial': 16, material: 'color: #B5562E; roughness: 0.9' });
+    crearEl(el, 'a-torus', { radius: 0.215, 'radius-tubular': 0.025, rotation: '90 0 0', position: '0 0.42 0', 'segments-radial': 6, 'segments-tubular': 24, material: 'color: #A04A27; roughness: 0.9' });
+    crearEl(el, 'a-cylinder', { radius: 0.2, height: 0.02, position: '0 0.4 0', material: 'color: #3B2A1E; roughness: 1' });
+    const hojas = ['#2E7D32', '#388E3C', '#43A047', '#2F6B2F'];
+    for (let i = 0; i < 9; i++) {
+      const ang = i * 40, incl = 18 + (i % 3) * 14, largo = 0.55 + (i % 4) * 0.12;
+      const h = crearEl(el, 'a-entity', { position: '0 0.42 0', rotation: `0 ${ang} ${incl}` });
+      crearEl(h, 'a-sphere', { radius: 0.5, position: `0 ${largo / 2} 0`, scale: `0.11 ${largo} 0.03`, 'segments-width': 8, 'segments-height': 6,
+        material: `color: ${hojas[i % 4]}; roughness: 0.7; side: double` });
+    }
+  }
+});
+
+/* Una pieza del museo: pedestal de mármol, aro indicador, placa, modelo con sonido espacial.
+ * Al activarse, el modelo vuela en arco al escenario central, se agranda y gira lento. */
 AFRAME.registerComponent('pieza', {
   schema: {
     id: { type: 'string' },
     modelo: { type: 'string' },
     sonido: { type: 'string' },
-    escala: { default: 1 },
+    escala: { default: 0.5 },
+    escalaCentro: { default: 1.5 },
     giro: { default: 0 },
     color: { default: '#F6B3C2' },
     numero: { default: 1 }
@@ -260,55 +297,49 @@ AFRAME.registerComponent('pieza', {
     const el = this.el;
     this.visitada = false;
     this.encima = false;
+    this.enCentro = false;
+    this.vuelo = null;
 
-    const crear = (tag, attrs, padre = el) => {
-      const e = document.createElement(tag);
-      for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
-      padre.appendChild(e);
-      return e;
-    };
-
-    // Pedestal con aro luminoso arriba
-    crear('a-cylinder', { radius: 0.3, height: 0.9, position: '0 0.45 0', material: 'color: #F4F1EA; roughness: 0.85', 'segments-radial': 32 });
-    crear('a-cylinder', { radius: 0.34, height: 0.06, position: '0 0.03 0', material: 'color: #2B2D42; roughness: 0.7', 'segments-radial': 32 });
-    this.aro = crear('a-torus', {
-      radius: 0.3, 'radius-tubular': 0.014, position: '0 0.9 0', rotation: '90 0 0',
+    // Pedestal de mármol con base y aro luminoso
+    crearEl(el, 'a-cylinder', { radius: 0.3, height: 0.86, position: '0 0.47 0', 'segments-radial': 32, 'open-ended': true,
+      material: 'src: #t-marmol; normalMap: #t-marmol-n; repeat: 2 1; normalTextureRepeat: 2 1; roughness: 0.3; metalness: 0.05' });
+    crearEl(el, 'a-cylinder', { radius: 0.36, height: 0.04, position: '0 0.02 0', 'segments-radial': 32, material: 'color: #2B2D42; roughness: 0.5; metalness: 0.3' });
+    crearEl(el, 'a-cylinder', { radius: 0.34, height: 0.04, position: '0 0.88 0', 'segments-radial': 32, material: 'color: #2B2D42; roughness: 0.5; metalness: 0.3' });
+    this.aro = crearEl(el, 'a-torus', {
+      radius: 0.34, 'radius-tubular': 0.012, position: '0 0.9 0', rotation: '90 0 0',
       'segments-tubular': 48, material: 'color: #9AA5A8; emissive: #000000; roughness: 0.4'
     });
-    // Placa con número y nombre al frente del pedestal
-    this.placa = crear('a-entity', { position: '0 0.62 0.302' });
+    crearEl(el, 'a-plane', { width: 0.62, height: 0.62, rotation: '-90 0 0', position: '0 0.902 0',
+      material: 'src: #t-sombra; transparent: true; depthWrite: false; shader: flat; color: #000' });
+    this.placa = crearEl(el, 'a-entity', { position: '0 0.62 0.305' });
 
-    // Modelo 3D importado (glTF/GLB) con sonido espacial propio
-    this.soporte = crear('a-entity', { position: '0 0.9 0' });
-    this.modelo = crear('a-entity', {
-      'gltf-model': d.modelo,
-      rotation: `0 ${d.giro} 0`,
-      scale: `${d.escala} ${d.escala} ${d.escala}`,
+    // Modelo: un contenedor que vuela (posición y escala) y otro interior que gira
+    this.modelo = crearEl(el, 'a-entity', {
+      position: '0 0.9 0', scale: `${d.escala} ${d.escala} ${d.escala}`,
       sound: `src: ${d.sonido}; positional: true; refDistance: 1.2; rolloffFactor: 1.2; volume: 1`
-    }, this.soporte);
+    });
+    this.giro = crearEl(this.modelo, 'a-entity', { rotation: `0 ${d.giro} 0`, 'gltf-model': d.modelo });
 
-    // Zona de selección amplia e invisible: facilita apuntar a la pieza completa
-    this.zona = crear('a-cylinder', {
-      radius: 0.4, height: 1.75, position: '0 0.88 0',
+    // Zona de selección amplia e invisible sobre el pedestal
+    this.zona = crearEl(el, 'a-cylinder', {
+      radius: 0.42, height: 1.6, position: '0 0.85 0',
       material: 'transparent: true; opacity: 0; depthWrite: false'
     });
     this.zona.addEventListener('mouseenter', () => { this.encima = true; this.pintarAro(); });
     this.zona.addEventListener('mouseleave', () => { this.encima = false; this.pintarAro(); });
     this.zona.addEventListener('click', () => el.emit('pieza-seleccionada', { id: d.id }));
 
-    // Ficha de información, oculta hasta seleccionar
-    this.ficha = crear('a-entity', { position: '0 2.02 0', visible: false, panel: `ancho: 1.2; alto: 0.62; acento: ${d.color}` });
+    this.reposo = { pos: new THREE.Vector3(0, 0.9, 0), escala: d.escala, yaw: THREE.MathUtils.degToRad(d.giro) };
   },
 
   configurar(info) {
-    this.ficha.setAttribute('panel', { titulo: info.titulo, subtitulo: info.subtitulo, texto: info.texto });
-    this.nombre = info.titulo;
+    this.info = info;
     this.pintarPlaca();
   },
 
   pintarPlaca() {
     this.placa.setAttribute('panel', {
-      ancho: 0.52, alto: 0.1, titulo: `${this.visitada ? '✓' : this.data.numero} · ${this.nombre}`,
+      ancho: 0.52, alto: 0.1, titulo: `${this.visitada ? '✓' : this.data.numero} · ${this.info.titulo}`,
       tamTitulo: 40, alinear: 'center', acento: this.data.color, fondo: this.visitada ? '#2E7D7A' : '#10302F'
     });
   },
@@ -326,37 +357,59 @@ AFRAME.registerComponent('pieza', {
     if (!si) { this.encima = false; this.pintarAro(); }
   },
 
-  activar() {
+  /* Vuela al punto `destinoMundo` (Vector3 en coordenadas del mundo), mirando hacia la persona. */
+  volarAlCentro(destinoMundo) {
     this.visitada = true;
     this.pintarAro();
     this.pintarPlaca();
-    this.ficha.object3D.visible = true;
-    // Cambio visual: pequeño salto y giro lento continuo, sin destellos
-    const s = this.data.escala;
-    this.modelo.setAttribute('animation__salto', {
-      property: 'scale', from: `${s} ${s} ${s}`, to: `${s * 1.18} ${s * 1.18} ${s * 1.18}`,
-      dur: 260, dir: 'alternate', loop: 2, easing: 'easeOutQuad'
-    });
-    this.soporte.setAttribute('animation__giro', {
-      property: 'rotation', from: '0 0 0', to: '0 360 0', dur: 14000, loop: true, easing: 'linear'
-    });
+    this.enCentro = true;
+    const destino = this.el.object3D.worldToLocal(destinoMundo.clone());
+    // la raíz de la pieza está girada hacia la persona; se compensa para que el modelo mire al frente (+Z)
+    const yawRaiz = this.el.object3D.rotation.y;
+    this.iniciarVuelo(destino, this.data.escala * this.data.escalaCentro, -yawRaiz + this.reposo.yaw * 0.3, 1.3);
     const sonido = this.modelo.components.sound;
     if (sonido) { sonido.stopSound(); sonido.playSound(); }
   },
 
-  ocultarFicha() {
-    this.ficha.object3D.visible = false;
+  regresar(inmediato = false) {
+    if (!this.enCentro && !this.vuelo) return;
+    this.enCentro = false;
+    this.iniciarVuelo(this.reposo.pos, this.reposo.escala, this.reposo.yaw, inmediato ? 0.001 : 1.0);
+  },
+
+  iniciarVuelo(pos, escala, yaw, dur) {
+    const o = this.modelo.object3D, g = this.giro.object3D;
+    // el giro acumulado se normaliza para que el regreso tome el camino corto
+    const actual = Math.atan2(Math.sin(g.rotation.y), Math.cos(g.rotation.y));
+    this.vuelo = {
+      t: 0, dur,
+      p0: o.position.clone(), p1: pos.clone(),
+      s0: o.scale.x, s1: escala,
+      y0: actual, y1: actual + Math.atan2(Math.sin(yaw - actual), Math.cos(yaw - actual))
+    };
   },
 
   restablecer() {
     this.visitada = false;
-    this.ocultarFicha();
-    this.soporte.removeAttribute('animation__giro');
-    this.soporte.object3D.rotation.set(0, 0, 0);
-    const s = this.data.escala;
-    this.modelo.removeAttribute('animation__salto');
-    this.modelo.object3D.scale.set(s, s, s);
+    this.regresar(true);
     this.pintarAro();
     this.pintarPlaca();
+  },
+
+  tick(_, dtMs) {
+    const dt = Math.min(dtMs / 1000, 0.1);
+    const o = this.modelo.object3D, g = this.giro.object3D;
+    if (this.vuelo) {
+      const v = this.vuelo;
+      v.t = Math.min(1, v.t + dt / v.dur);
+      const k = v.t < 0.5 ? 4 * v.t ** 3 : 1 - (-2 * v.t + 2) ** 3 / 2; // suave al salir y al llegar
+      o.position.lerpVectors(v.p0, v.p1, k);
+      o.position.y += Math.sin(Math.PI * k) * 0.35; // arco
+      o.scale.setScalar(v.s0 + (v.s1 - v.s0) * k);
+      g.rotation.y = v.y0 + (v.y1 - v.y0) * k;
+      if (v.t >= 1) this.vuelo = null;
+    } else if (this.enCentro) {
+      g.rotation.y += dt * (2 * Math.PI / 16); // una vuelta cada 16 s
+    }
   }
 });
