@@ -1,0 +1,3 @@
+/home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/cpp/CMakeLists.txt
+/home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/cpp/FramePacing/CMakeLists.txt
+/home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/cpp/GameActivity/CMakeLists.txt
