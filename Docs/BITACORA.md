@@ -1,0 +1,20 @@
+# Bitácora del proyecto
+
+Formato: fecha | plataforma | problema o decisión | solución o cambio | resultado en el visor
+
+| Fecha | Plataforma | Problema o decisión | Solución o cambio | Resultado en el visor |
+|---|---|---|---|---|
+| 2026-11-29 | Ambas | Elegir tema y piezas | Ajolote de Xochimilco: animal, regeneración (ADN) y hábitat (trajinera) | Pendiente |
+| 2026-11-29 | Recursos | Sin modelos con licencia clara | Modelado procedural en Blender por script; exporta .glb (web) y .fbx (Unity) | Pendiente |
+| 2026-11-29 | Recursos | El cuerpo del ajolote hecho con metaballs quedó delgado y deforme | Tubo con 15 secciones elípticas medidas a mano y subdivisión; aleta continua como lámina | Pendiente |
+| 2026-11-29 | Recursos | El casco de la trajinera salía como dos cajas | Casco construido por secciones transversales a lo largo del eje | Pendiente |
+| 2026-11-29 | Recursos | Sonidos sin derechos de autor | Síntesis con NumPy: agua, burbujas, marimba, arpegio; ambiente en bucle sin cortes | Pendiente |
+| 2026-11-29 | Web | Acentos y «ñ» en textos 3D | Paneles dibujados en canvas como textura (nítidos y con cualquier carácter) | Pendiente |
+| 2026-11-29 | Web | Los botones ocultos seguían recibiendo el rayo | Alternar la clase `.clickable` y refrescar los raycasters | Pendiente |
+| 2026-11-29 | Web | El navegador bloquea el audio sin interacción | Botón «Iniciar experiencia» que reanuda el AudioContext y entra a VR | Pendiente |
+| 2026-11-29 | Web | La placa «2 · Regeneración» se partía en dos líneas | Placa más ancha y letra más pequeña | Pendiente |
+| 2026-11-29 | Web | Publicación con HTTPS | GitHub Pages con GitHub Actions (carpeta `Web/`) | Pendiente |
+| 2026-11-29 | Unity | Mantener el mismo diseño que la web | Constructor de escena por script; misma distribución con el eje Z invertido; mismo `contenido.json` | Pendiente |
+| 2026-11-29 | Unity | Evitar mareo | Se desactivan locomoción y teletransporte del XR Origin; posición fija | Pendiente |
+| | | **[Primera prueba en el visor: anotar aquí lo que cambió]** | | |
+| | | **[Mejora realizada después de la primera prueba inmersiva]** | | |
