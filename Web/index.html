@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Micromuseo del Ajolote · WebXR</title>
+  <meta name="description" content="Micromuseo inmersivo sobre el ajolote de Xochimilco, hecho con A-Frame y WebXR para Meta Quest 2.">
+  <link rel="icon" href="assets/img/icono.svg">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/vendor/aframe-1.8.0.min.js"></script>
+  <script src="js/componentes.js"></script>
+  <script src="js/museo.js"></script>
+</head>
+<body>
+  <!-- Pantalla previa: la acción explícita habilita el audio y entra a VR -->
+  <div id="inicio" class="inicio">
+    <div class="tarjeta">
+      <p class="etiqueta">Realidad virtual · WebXR</p>
+      <h1>Micromuseo del Ajolote</h1>
+      <p>Tres piezas sobre el ajolote de Xochimilco. Apunta con el control y presiona el gatillo para descubrir cada una.</p>
+      <button id="btn-iniciar" type="button">Iniciar experiencia</button>
+      <p id="estado-xr" class="nota">Comprobando compatibilidad con realidad virtual…</p>
+      <p class="nota">Usa el visor sentado o de pie, en un área despejada. Si sientes mareo, quítate el visor.</p>
+    </div>
+  </div>
+
+  <a-scene
+    id="escena"
+    museo
+    renderer="colorManagement: true; antialias: true; foveationLevel: 1"
+    xr-mode-ui="enabled: true"
+    webxr="referenceSpaceType: local-floor"
+    cursor="rayOrigin: mouse; fuse: false"
+    raycaster="objects: .clickable; far: 20"
+    background="color: #CFE8E6"
+    loading-screen="dotsColor: #F6B3C2; backgroundColor: #10302F">
+
+    <a-assets timeout="20000">
+      <a-asset-item id="m-ajolote" src="assets/models/ajolote.glb"></a-asset-item>
+      <a-asset-item id="m-adn" src="assets/models/adn.glb"></a-asset-item>
+      <a-asset-item id="m-trajinera" src="assets/models/trajinera.glb"></a-asset-item>
+      <audio id="s-ambiente" src="assets/audio/ambiente.ogg" preload="auto" crossorigin="anonymous"></audio>
+      <audio id="s-ajolote" src="assets/audio/ajolote.ogg" preload="auto" crossorigin="anonymous"></audio>
+      <audio id="s-adn" src="assets/audio/adn.ogg" preload="auto" crossorigin="anonymous"></audio>
+      <audio id="s-trajinera" src="assets/audio/trajinera.ogg" preload="auto" crossorigin="anonymous"></audio>
+      <audio id="s-cierre" src="assets/audio/cierre.ogg" preload="auto" crossorigin="anonymous"></audio>
+      <audio id="s-clic" src="assets/audio/clic.ogg" preload="auto" crossorigin="anonymous"></audio>
+    </a-assets>
+
+    <!-- Visitante: posición fija, sin desplazamiento -->
+    <a-entity id="rig">
+      <a-entity id="camara" camera position="0 1.5 0" look-controls wasd-controls="enabled: false"></a-entity>
+      <a-entity id="mano-izq" laser-controls="hand: left" raycaster="objects: .clickable; far: 20; lineColor: #F6B3C2; lineOpacity: 0.8" vibrar></a-entity>
+      <a-entity id="mano-der" laser-controls="hand: right" raycaster="objects: .clickable; far: 20; lineColor: #F6B3C2; lineOpacity: 0.8" vibrar></a-entity>
+    </a-entity>
+
+    <!-- Iluminación: pocas luces para que el Quest vaya fluido -->
+    <a-entity light="type: hemisphere; color: #FFFFFF; groundColor: #7AA6A1; intensity: 1.6"></a-entity>
+    <a-entity light="type: directional; color: #FFF4E6; intensity: 1.4" position="1.5 4 2"></a-entity>
+
+    <!-- Sala: 6 m de ancho, 6 m de fondo, 3.2 m de alto -->
+    <a-entity id="sala">
+      <a-plane rotation="-90 0 0" width="6" height="6" position="0 0 -1.5" material="color: #B98F6A; roughness: 0.9"></a-plane>
+      <a-plane rotation="-90 0 0" width="3.2" height="1.6" position="0 0.002 -2.05" material="color: #2E7D7A; roughness: 0.8"></a-plane>
+      <a-plane rotation="90 0 0" width="6" height="6" position="0 3.2 -1.5" material="color: #EEF5F3"></a-plane>
+      <a-box width="6" height="3.2" depth="0.1" position="0 1.6 -4.5" material="color: #DDEFEC"></a-box>
+      <a-box width="0.1" height="3.2" depth="6" position="-3 1.6 -1.5" material="color: #D3E9E5"></a-box>
+      <a-box width="0.1" height="3.2" depth="6" position="3 1.6 -1.5" material="color: #D3E9E5"></a-box>
+      <a-box width="6" height="3.2" depth="0.1" position="0 1.6 1.5" material="color: #D3E9E5"></a-box>
+      <!-- zoclo -->
+      <a-box width="6" height="0.12" depth="0.04" position="0 0.06 -4.43" material="color: #2E7D7A"></a-box>
+      <!-- mural de Xochimilco y título en la pared del fondo -->
+      <a-entity mural position="0 1.75 -4.44"></a-entity>
+      <a-entity panel="ancho: 3.2; alto: 0.42; titulo: MICROMUSEO DEL AJOLOTE; fondo: transparente; colorTitulo: #10302F; tamTitulo: 210; alinear: center" position="0 2.86 -4.43"></a-entity>
+    </a-entity>
+
+    <!-- Las tres piezas, frente a la posición inicial -->
+    <a-entity id="piezas">
+      <a-entity class="pieza" pieza="id: ajolote; modelo: #m-ajolote; sonido: #s-ajolote; escala: 0.62; giro: 35; color: #F6B3C2; numero: 1"
+                position="-1.45 0 -1.95" rotation="0 36 0"></a-entity>
+      <a-entity class="pieza" pieza="id: adn; modelo: #m-adn; sonido: #s-adn; escala: 0.95; giro: 0; color: #3FC1C9; numero: 2"
+                position="0 0 -2.3" rotation="0 0 0"></a-entity>
+      <a-entity class="pieza" pieza="id: trajinera; modelo: #m-trajinera; sonido: #s-trajinera; escala: 0.6; giro: -30; color: #F2C14E; numero: 3"
+                position="1.45 0 -1.95" rotation="0 -36 0"></a-entity>
+    </a-entity>
+
+    <!-- Bienvenida y cierre ocupan el mismo lugar, frente a la persona -->
+    <a-entity id="bienvenida" position="0 1.45 -1.45">
+      <a-entity id="panel-bienvenida" panel="ancho: 1.3; alto: 0.48; tamTexto: 46"></a-entity>
+      <a-entity id="btn-comenzar" boton="texto: Comenzar; ancho: 0.42; alto: 0.12" position="0 -0.33 0.01"></a-entity>
+    </a-entity>
+    <a-entity id="cierre" position="0 1.45 -1.45" visible="false">
+      <a-entity id="panel-cierre" panel="ancho: 1.3; alto: 0.5; acento: #F2C14E; tamTexto: 46"></a-entity>
+      <a-entity id="btn-otra-vez" boton="texto: Volver a empezar; ancho: 0.5; alto: 0.12" position="0 -0.34 0.01"></a-entity>
+    </a-entity>
+
+    <!-- Atril de control: progreso, reinicio y sonido -->
+    <a-entity id="atril" position="0 0.72 -0.9" rotation="-50 0 0" scale="0.9 0.9 0.9">
+      <a-box width="0.98" height="0.44" depth="0.03" position="0 0 -0.02" material="color: #2B2D42; roughness: 0.7"></a-box>
+      <a-entity id="panel-progreso" panel="ancho: 0.92; alto: 0.2; tamTitulo: 46; tamTexto: 40; alinear: center" position="0 0.1 0.001"></a-entity>
+      <a-entity id="btn-reiniciar" boton="texto: Reiniciar; ancho: 0.38; alto: 0.11" position="-0.22 -0.1 0.01"></a-entity>
+      <a-entity id="btn-sonido" boton="texto: Silenciar; ancho: 0.38; alto: 0.11" position="0.22 -0.1 0.01"></a-entity>
+    </a-entity>
+    <a-cylinder radius="0.04" height="0.62" position="0 0.31 -0.93" material="color: #2B2D42"></a-cylinder>
+
+    <!-- Ambiente sonoro: no posicional, en bucle; empieza tras la acción explícita -->
+    <a-entity id="ambiente" sound="src: #s-ambiente; loop: true; positional: false; volume: 0.35"></a-entity>
+    <a-entity id="sfx-cierre" sound="src: #s-cierre; positional: false; volume: 0.7"></a-entity>
+    <a-entity id="sfx-clic" sound="src: #s-clic; positional: false; volume: 0.5; poolSize: 3"></a-entity>
+  </a-scene>
+</body>
+</html>
