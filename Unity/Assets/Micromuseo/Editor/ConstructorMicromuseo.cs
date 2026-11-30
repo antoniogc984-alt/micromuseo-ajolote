@@ -33,9 +33,9 @@ namespace Micromuseo.EditorMuseo
 
         static readonly DefPieza[] Piezas =
         {
-            new DefPieza { id = "ajolote", modelo = "ajolote", posicion = new Vector3(-1.45f, 0, 1.95f), escala = 0.62f, giro = -35f, color = Hex("#F6B3C2") },
+            new DefPieza { id = "ajolote", modelo = "ajolote", posicion = new Vector3(-1.45f, 0, 1.95f), escala = 0.7f, giro = 150f, color = Hex("#F6B3C2") },
             new DefPieza { id = "adn", modelo = "adn", posicion = new Vector3(0, 0, 2.3f), escala = 0.95f, giro = 0f, color = Hex("#3FC1C9") },
-            new DefPieza { id = "trajinera", modelo = "trajinera", posicion = new Vector3(1.45f, 0, 1.95f), escala = 0.6f, giro = 30f, color = Hex("#F2C14E") },
+            new DefPieza { id = "trajinera", modelo = "trajinera", posicion = new Vector3(1.45f, 0, 1.95f), escala = 0.6f, giro = 140f, color = Hex("#F2C14E") },
         };
 
         [MenuItem("Micromuseo/2. Construir escena")]
@@ -74,16 +74,16 @@ namespace Micromuseo.EditorMuseo
         static void Iluminacion()
         {
             RenderSettings.ambientMode = AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = Hex("#F2F7F6");
-            RenderSettings.ambientEquatorColor = Hex("#C9DEDB");
-            RenderSettings.ambientGroundColor = Hex("#7AA6A1");
+            RenderSettings.ambientSkyColor = Hex("#B8C7C4");
+            RenderSettings.ambientEquatorColor = Hex("#93A9A5");
+            RenderSettings.ambientGroundColor = Hex("#5E7B77");
             RenderSettings.skybox = null;
             RenderSettings.fog = false;
 
             var sol = new GameObject("Luz principal").AddComponent<Light>();
             sol.type = LightType.Directional;
             sol.color = Hex("#FFF4E6");
-            sol.intensity = 1.1f;
+            sol.intensity = 0.9f;
             sol.shadows = LightShadows.None; // sin sombras en tiempo real: el Quest 2 va más fluido
             sol.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
         }
@@ -307,7 +307,7 @@ namespace Micromuseo.EditorMuseo
             // el texto es hijo de un objeto escalado: se compensa la escala para no deformarlo
             var t = Texto("Etiqueta", b.transform, "Botón", new Vector3(0, 0, -0.6f), Quaternion.identity,
                           new Vector2(tam.x, tam.y), tam.y * 0.42f, Hex("#10302F"), TextAlignmentOptions.Center, FontStyles.Bold, local: true);
-            t.transform.localScale = new Vector3(1f / tam.x, 1f / tam.y, 1f / 0.02f);
+            t.transform.parent.localScale = new Vector3(1f / tam.x, 1f / tam.y, 1f / 0.02f);
             boton.etiqueta = t;
             return boton;
         }
@@ -316,8 +316,14 @@ namespace Micromuseo.EditorMuseo
                                  float alturaLetra, Color color, TextAlignmentOptions alineacion, FontStyles estilo,
                                  bool local = false, Vector2? pivote = null)
         {
-            var go = new GameObject(nombre);
-            if (padre) go.transform.SetParent(padre, false);
+            // El TextMeshPro va dentro de un contenedor: la posición la lleva el contenedor
+            // (el RectTransform del texto, sin un Canvas padre, no conserva su posición X/Y)
+            var contenedor = new GameObject(nombre).transform;
+            if (padre) contenedor.SetParent(padre, false);
+            if (local) { contenedor.localPosition = pos; contenedor.localRotation = rot; }
+            else contenedor.SetPositionAndRotation(pos, rot);
+            var go = new GameObject("TMP");
+            go.transform.SetParent(contenedor, false);
             var tmp = go.AddComponent<TextMeshPro>();
             tmp.font = fuente;
             tmp.text = texto;
@@ -330,8 +336,7 @@ namespace Micromuseo.EditorMuseo
             tmp.overflowMode = TextOverflowModes.Overflow;
             tmp.rectTransform.pivot = pivote ?? new Vector2(0.5f, 0.5f);
             tmp.rectTransform.sizeDelta = tam;
-            if (local) { go.transform.localPosition = pos; go.transform.localRotation = rot; }
-            else go.transform.SetPositionAndRotation(pos, rot);
+            tmp.rectTransform.anchoredPosition3D = Vector3.zero;
             return tmp;
         }
 

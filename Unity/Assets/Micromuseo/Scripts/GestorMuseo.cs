@@ -46,22 +46,8 @@ namespace Micromuseo
 
         void Start()
         {
-            contenido = ContenidoMuseo.Desde(contenidoJson);
-
-            for (int i = 0; i < piezas.Length; i++)
-            {
-                piezas[i].Configurar(contenido.Buscar(piezas[i].id), i + 1);
-                piezas[i].Seleccionada += Seleccionar;
-            }
-
-            bienvenidaTitulo.text = contenido.bienvenida.titulo;
-            bienvenidaTexto.text = contenido.bienvenida.texto;
-            btnComenzar.Texto = contenido.bienvenida.boton;
-            cierreTitulo.text = contenido.cierre.titulo;
-            cierreTexto.text = contenido.cierre.texto;
-            btnOtraVez.Texto = contenido.cierre.boton;
-            btnReiniciar.Texto = contenido.controles.reiniciar;
-            btnSonido.Texto = contenido.controles.silenciar;
+            AplicarContenido();
+            foreach (var p in piezas) p.Seleccionada += Seleccionar;
 
             btnComenzar.alPulsar.AddListener(Comenzar);
             btnOtraVez.alPulsar.AddListener(Reiniciar);
@@ -71,6 +57,24 @@ namespace Micromuseo
             AudioListener.volume = 1f;
             ambiente.Play();
             MostrarBienvenida();
+        }
+
+        /// <summary>Vuelca los textos de contenido.json en piezas, paneles y botones.</summary>
+        public void AplicarContenido()
+        {
+            contenido = ContenidoMuseo.Desde(contenidoJson);
+            for (int i = 0; i < piezas.Length; i++)
+                piezas[i].Configurar(contenido.Buscar(piezas[i].id), i + 1);
+
+            bienvenidaTitulo.text = contenido.bienvenida.titulo;
+            bienvenidaTexto.text = contenido.bienvenida.texto;
+            btnComenzar.Texto = contenido.bienvenida.boton;
+            cierreTitulo.text = contenido.cierre.titulo;
+            cierreTexto.text = contenido.cierre.texto;
+            btnOtraVez.Texto = contenido.cierre.boton;
+            btnReiniciar.Texto = contenido.controles.reiniciar;
+            btnSonido.Texto = contenido.controles.silenciar;
+            ActualizarProgreso();
         }
 
         void MostrarBienvenida()

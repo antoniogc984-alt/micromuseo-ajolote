@@ -43,14 +43,20 @@ namespace Micromuseo
 
         void Awake()
         {
-            escalaBase = modelo.localScale;
+            GuardarEscalaBase();
             zona.selectEntered.AddListener(_ => Seleccionada?.Invoke(this));
             zona.hoverEntered.AddListener(_ => { encima = true; PintarAro(); });
             zona.hoverExited.AddListener(_ => { encima = false; PintarAro(); });
         }
 
+        void GuardarEscalaBase()
+        {
+            if (escalaBase == Vector3.zero) escalaBase = modelo.localScale;
+        }
+
         public void Configurar(InfoPieza info, int numeroPieza)
         {
+            GuardarEscalaBase();
             acento = info.Color;
             nombre = info.titulo;
             numero = numeroPieza;
@@ -128,7 +134,8 @@ namespace Micromuseo
         void PintarPlaca()
         {
             if (string.IsNullOrEmpty(nombre)) return;
-            placa.text = $"{(visitada ? "✓" : numero.ToString())} · {nombre}";
+            // la fuente LiberationSans no trae ✓; se marca con ● (sí incluido)
+            placa.text = $"{numero} · {nombre}{(visitada ? "  ●" : "")}";
             if (placaFondo) Colores.Pintar(placaFondo, visitada ? FondoPlacaVisitada : FondoPlaca, Color.black);
         }
     }

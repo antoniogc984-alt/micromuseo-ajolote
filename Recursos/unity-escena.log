@@ -1,0 +1,825 @@
+[UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
+[UnityConnectServicesConfig] Service configuration:
+    "servicesConfigBaseUrl": "",
+    "disableServicesWindow": false,
+    "disableUserLogin": false,
+    "entitlementCacheTimeoutInSeconds": 60,
+    "clientConnectTimeoutSec": 60,
+    "clientHandshakeTimeoutSec": 30,
+    "clientResolveEntitlementsTimeoutSec": 30,
+    "clientUpdateLicenseTimeoutSec": 30,
+    "licensingServiceBaseUrl": "",
+    "enableProxyAutoconfig": "false"
+
+Unity Editor version:    6000.6.11f1 (34837772f4f8)
+Branch:                  6000.6/staging
+Build type:              Release
+Batch mode:              YES
+System name:             Linux
+Distro version:          #1 SMP PREEMPT_DYNAMIC Thu, 24 Sep 2026 10:44:37 +0000
+Kernel version:          7.2.7-1-cachyos
+Architecture:            x86_64
+Window Protocol:         Wayland (XWayland)
+Available memory:        31751 MB
+Date:                    2026-11-30T03:00:45Z
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 407652)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 407655)
+VBCSCompiler prewarm took 21.54 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-antoniogc" at "2026-11-30T03:00:45.379233Z"
+[SignatureVerifier] Application signature verification not supported on this platform.
+[Licensing::Client] Error: HandshakeResponse reported an error:
+	ResponseCode: 505
+	ResponseStatus: Unsupported protocol version '1.19.0'.
+[Licensing::Module] Error: Failed to handshake to channel: "LicenseClient-antoniogc"
+[Licensing::IpcConnector] LicenseClient-antoniogc channel disconnected successfully.
+[Licensing::IpcConnector] Channel LicenseClient-antoniogc-1.19.0 doesn't exist
+[Licensing::Module] Successfully launched the LicensingClient (PId: 407677)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-antoniogc-1.19.0" at "2026-11-30T03:00:45.493643Z"
+[SignatureVerifier] Application signature verification not supported on this platform.
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              e72f0734ee704e99bc8412ce75e1a6f3
+  Correlation Id:          175228e4e0804bc56034c8cc7733c790
+  External correlation Id: 6934833242209593659
+  Machine Id:              vDmtvP6fqTCxvti5Ra+pBXh/JvQ=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-antoniogc-1.19.0" (connect: 0.11s, validation: 0.02s, handshake: 0.00s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-antoniogc-1.19.0-notifications" at "2026-11-30T03:00:45.513649Z"
+[Licensing::Module] Connected to LicensingClient (PId: 407677, launch time: 0.00, total connection time: 0.13s)
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 4673311737115-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.14s
+Selected window backend: (null) 
+Desktop is 1920 x 1080 @ 60 Hz
+Initialize udev device monitor.
+
+COMMAND LINE ARGUMENTS:
+/home/antoniogc/Unity/Hub/Editor/6000.6.11f1/Editor/Unity
+-batchmode
+-projectPath
+.
+-executeMethod
+Micromuseo.EditorMuseo.Herramientas.ConstruirYCapturar
+-quit
+-logFile
+../Recursos/unity-escena.log
+Successfully changed project path to: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/.
+/home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [140158417095424]  Target information:
+
+Player connection [140158417095424]  * "[IP] 192.168.1.160 [Port] 55504 [Flags] 2 [Guid] 1042327707 [EditorId] 1042327707 [Version] 1048832 [Id] LinuxEditor(16,192.168.1.160) [Debug] 1 [PackageName] LinuxEditor [ProjectName] Editor" 
+
+Player connection [140158417095424]  * "[IP] 100.80.58.49 [Port] 55504 [Flags] 2 [Guid] 1042327707 [EditorId] 1042327707 [Version] 1048832 [Id] LinuxEditor(16,192.168.1.160) [Debug] 1 [PackageName] LinuxEditor [ProjectName] Editor" 
+
+Player connection [140158417095424] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [140158417095424] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialising UDS system complete:
+  - System type: Client
+  - Resource namespace: 042b61b20d53196dce22618c52d076e9
+  - Shared memory size: 1073741824
+  - Command buffer id: 1052624
+  - Command buffer size: 8192
+  - Hashmap size: 4194304
+  - Service connected: false
+[Package Manager] Connected to IPC stream "Upm-407637" after 0.5 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Launching Unity Data Store - /home/antoniogc/Unity/Hub/Editor/6000.6.11f1/Editor/Data/Tools/Unity.DataStore 
+Unity Data Store artifact dir = Library/DataStore, working dir = /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/UnityUnity Data Store running and initialised
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.6.11f1 (34837772f4f8)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path /home/antoniogc/Unity/Hub/Editor/6000.6.11f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Assets
+kGfxThreadingModeNonThreaded is not supported on OpenGL Core. Reverting to kGfxThreadingModeDirect instead.
+GfxDevice: creating device client; kGfxThreadingModeDirect
+GLX Extensions: GLX_ARB_context_flush_control GLX_ARB_create_context GLX_ARB_create_context_no_error GLX_ARB_create_context_profile GLX_ARB_create_context_robustness GLX_ARB_fbconfig_float GLX_ARB_framebuffer_sRGB GLX_ARB_get_proc_address GLX_ARB_multisample GLX_EXT_buffer_age GLX_EXT_create_context_es2_profile GLX_EXT_create_context_es_profile GLX_EXT_fbconfig_packed_float GLX_EXT_framebuffer_sRGB GLX_EXT_no_config_context GLX_EXT_swap_control GLX_EXT_swap_control_tear GLX_EXT_texture_from_pixmap GLX_EXT_visual_info GLX_EXT_visual_rating GLX_MESA_copy_sub_buffer GLX_MESA_gl_interop GLX_MESA_query_renderer GLX_MESA_swap_control GLX_OML_sync_control GLX_SGIS_multisample GLX_SGIX_fbconfig GLX_SGIX_pbuffer GLX_SGIX_visual_select_group GLX_SGI_make_current_read GLX_SGI_video_sync 
+Renderer: Mesa Intel(R) Graphics (ADL GT2)
+Vendor:   Intel
+Version:  4.6 (Core Profile) Mesa 26.2.3-arch3.1
+GLES:     0
+ GL_3DFX_texture_compression_FXT1 GL_AMD_conservative_depth GL_AMD_depth_clamp_separate GL_AMD_draw_buffers_blend GL_AMD_gpu_shader_int64 GL_AMD_multi_draw_indirect GL_AMD_performance_monitor GL_AMD_pinned_memory GL_AMD_query_buffer_object GL_AMD_seamless_cubemap_per_texture GL_AMD_shader_stencil_export GL_AMD_shader_trinary_minmax GL_AMD_texture_texture4 GL_AMD_vertex_shader_layer GL_AMD_vertex_shader_viewport_index GL_ANGLE_texture_compression_dxt3 GL_ANGLE_texture_compression_dxt5 GL_ARB_ES2_compatibility GL_ARB_ES3_1_compatibility GL_ARB_ES3_2_compatibility GL_ARB_ES3_compatibility GL_ARB_arrays_of_arrays GL_ARB_base_instance GL_ARB_blend_func_extended GL_ARB_buffer_storage GL_ARB_clear_buffer_object GL_ARB_clear_texture GL_ARB_clip_control GL_ARB_compressed_texture_pixel_storage GL_ARB_compute_shader GL_ARB_compute_variable_group_size GL_ARB_conditional_render_inverted GL_ARB_conservative_depth GL_ARB_copy_buffer GL_ARB_copy_image GL_ARB_cull_distance GL_ARB_debug_output GL_ARB_depth_buffer_float GL_ARB
+_depth_clamp GL_ARB_derivative_control GL_ARB_direct_state_access GL_ARB_draw_buffers GL_ARB_draw_buffers_blend GL_ARB_draw_elements_base_vertex GL_ARB_draw_indirect GL_ARB_draw_instanced GL_ARB_enhanced_layouts GL_ARB_explicit_attrib_location GL_ARB_explicit_uniform_location GL_ARB_fragment_coord_conventions GL_ARB_fragment_layer_viewport GL_ARB_fragment_shader GL_ARB_fragment_shader_interlock GL_ARB_framebuffer_no_attachments GL_ARB_framebuffer_object GL_ARB_framebuffer_sRGB GL_ARB_get_program_binary GL_ARB_get_texture_sub_image GL_ARB_gl_spirv GL_ARB_gpu_shader5 GL_ARB_gpu_shader_fp64 GL_ARB_gpu_shader_int64 GL_ARB_half_float_pixel GL_ARB_half_float_vertex GL_ARB_indirect_parameters GL_ARB_instanced_arrays GL_ARB_internalformat_query GL_ARB_internalformat_query2 GL_ARB_invalidate_subdata GL_ARB_map_buffer_alignment GL_ARB_map_buffer_range GL_ARB_multi_bind GL_ARB_multi_draw_indirect GL_ARB_occlusion_query2 GL_ARB_parallel_shader_compile GL_ARB_pipeline_statistics_query GL_ARB_pixel_buffer_object GL_ARB_po
+int_sprite GL_ARB_polygon_offset_clamp GL_ARB_post_depth_coverage GL_ARB_program_interface_query GL_ARB_provoking_vertex GL_ARB_query_buffer_object GL_ARB_robust_buffer_access_behavior GL_ARB_robustness GL_ARB_sample_shading GL_ARB_sampler_objects GL_ARB_seamless_cube_map GL_ARB_seamless_cubemap_per_texture GL_ARB_separate_shader_objects GL_ARB_shader_atomic_counter_ops GL_ARB_shader_atomic_counters GL_ARB_shader_ballot GL_ARB_shader_bit_encoding GL_ARB_shader_clock GL_ARB_shader_draw_parameters GL_ARB_shader_group_vote GL_ARB_shader_image_load_store GL_ARB_shader_image_size GL_ARB_shader_objects GL_ARB_shader_precision GL_ARB_shader_stencil_export GL_ARB_shader_storage_buffer_object GL_ARB_shader_subroutine GL_ARB_shader_texture_image_samples GL_ARB_shader_texture_lod GL_ARB_shader_viewport_layer_array GL_ARB_shading_language_420pack GL_ARB_shading_language_include GL_ARB_shading_language_packing GL_ARB_spirv_extensions GL_ARB_stencil_texturing GL_ARB_sync GL_ARB_tessellation_shader GL_ARB_texture_barrier G
+L_ARB_texture_border_clamp GL_ARB_texture_buffer_object GL_ARB_texture_buffer_object_rgb32 GL_ARB_texture_buffer_range GL_ARB_texture_compression_bptc GL_ARB_texture_compression_rgtc GL_ARB_texture_cube_map_array GL_ARB_texture_filter_anisotropic GL_ARB_texture_filter_minmax GL_ARB_texture_float GL_ARB_texture_gather GL_ARB_texture_mirror_clamp_to_edge GL_ARB_texture_multisample GL_ARB_texture_non_power_of_two GL_ARB_texture_query_levels GL_ARB_texture_query_lod GL_ARB_texture_rectangle GL_ARB_texture_rg GL_ARB_texture_rgb10_a2ui GL_ARB_texture_stencil8 GL_ARB_texture_storage GL_ARB_texture_storage_multisample GL_ARB_texture_swizzle GL_ARB_texture_view GL_ARB_timer_query GL_ARB_transform_feedback2 GL_ARB_transform_feedback3 GL_ARB_transform_feedback_instanced GL_ARB_transform_feedback_overflow_query GL_ARB_uniform_buffer_object GL_ARB_vertex_array_bgra GL_ARB_vertex_array_object GL_ARB_vertex_attrib_64bit GL_ARB_vertex_attrib_binding GL_ARB_vertex_buffer_object GL_ARB_vertex_shader GL_ARB_vertex_type_10f_11f
+_11f_rev GL_ARB_vertex_type_2_10_10_10_rev GL_ARB_viewport_array GL_ATI_blend_equation_separate GL_ATI_texture_float GL_EXT_EGL_image_storage GL_EXT_EGL_image_storage_compression GL_EXT_EGL_sync GL_EXT_abgr GL_EXT_blend_equation_separate GL_EXT_debug_label GL_EXT_demote_to_helper_invocation GL_EXT_depth_bounds_test GL_EXT_draw_buffers2 GL_EXT_draw_instanced GL_EXT_framebuffer_blit GL_EXT_framebuffer_multisample GL_EXT_framebuffer_multisample_blit_scaled GL_EXT_framebuffer_object GL_EXT_framebuffer_sRGB GL_EXT_memory_object GL_EXT_memory_object_fd GL_EXT_packed_depth_stencil GL_EXT_packed_float GL_EXT_pixel_buffer_object GL_EXT_polygon_offset_clamp GL_EXT_provoking_vertex GL_EXT_semaphore GL_EXT_semaphore_fd GL_EXT_shader_clock GL_EXT_shader_framebuffer_fetch GL_EXT_shader_framebuffer_fetch_non_coherent GL_EXT_shader_integer_mix GL_EXT_shader_samples_identical GL_EXT_texture_array GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_rgtc GL_EXT_texture_compression_s3tc GL_EXT_texture_filter_anisotropic 
+GL_EXT_texture_integer GL_EXT_texture_sRGB GL_EXT_texture_sRGB_R8 GL_EXT_texture_sRGB_decode GL_EXT_texture_shadow_lod GL_EXT_texture_shared_exponent GL_EXT_texture_snorm GL_EXT_texture_storage GL_EXT_texture_swizzle GL_EXT_timer_query GL_EXT_transform_feedback GL_EXT_vertex_array_bgra GL_EXT_vertex_attrib_64bit GL_IBM_multimode_draw_arrays GL_INTEL_blackhole_render GL_INTEL_conservative_rasterization GL_INTEL_performance_query GL_INTEL_shader_atomic_float_minmax GL_INTEL_shader_integer_functions2 GL_KHR_blend_equation_advanced GL_KHR_blend_equation_advanced_coherent GL_KHR_context_flush_control GL_KHR_debug GL_KHR_no_error GL_KHR_parallel_shader_compile GL_KHR_robust_buffer_access_behavior GL_KHR_robustness GL_KHR_shader_subgroup GL_KHR_texture_compression_astc_ldr GL_KHR_texture_compression_astc_sliced_3d GL_MESA_framebuffer_flip_y GL_MESA_pack_invert GL_MESA_shader_integer_functions GL_MESA_texture_const_bandwidth GL_MESA_texture_signed_rgba GL_NV_alpha_to_coverage_dither_control GL_NV_compute_shader_deri
+vatives GL_NV_conditional_render GL_NV_copy_image GL_NV_depth_clamp GL_NV_fragment_shader_interlock GL_NV_packed_depth_stencil GL_NV_texture_barrier GL_OES_EGL_image GL_S3_s3tc
+OPENGL LOG: Creating OpenGL 4.6 graphics device ; Context level  <OpenGL 4.5> ; Context handle 1560364048
+Initialize mono
+Mono path[0] = '/home/antoniogc/Unity/Hub/Editor/6000.6.11f1/Editor/Data/Managed'
+Mono path[1] = '/home/antoniogc/Unity/Hub/Editor/6000.6.11f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = '/home/antoniogc/Unity/Hub/Editor/6000.6.11f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-linux'
+Mono config path = '/home/antoniogc/Unity/Hub/Editor/6000.6.11f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56637
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: /home/antoniogc/Unity/Hub/Editor/6000.6.11f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: /home/antoniogc/Unity/Hub/Editor/6000.6.11f1/Editor/Data/PlaybackEngines/LinuxStandaloneSupport/UnityEditor.LinuxStandalone.Extensions.dll
+Registered in 0.001453 seconds.
+Native extension for LinuxStandalone target not found
+Native extension for WebGL target not found
+Package Manager log level set to [2]
+[Licensing::Client] Successfully resolved entitlement details
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in 16.068 seconds
+Domain Reload Profiling: 16831ms
+	BeginReloadAssembly (171ms)
+		CreateAndSetChildDomain (21ms)
+	RebuildCommonClasses (7ms)
+	RebuildNativeTypeToScriptingClass (14ms)
+	initialDomainReloadingComplete (109ms)
+	LoadAllAssembliesAndSetupDomain (461ms)
+		LoadAssemblies (150ms)
+		TypeCache.Refresh (324ms)
+			TypeCache.ScanAssembly (292ms)
+		AnalyzeDomain (2ms)
+	FinalizeReload (16069ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (3ms)
+			InitializePlatformSupportModulesInManaged (8ms)
+			BeforeProcessingInitializeOnLoad (176ms)
+			ProcessInitializeOnLoadAttributes (247ms)
+			ProcessInitializeOnLoadMethodAttributes (15308ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 70 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.ai.navigation@2.0.16 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.ai.navigation@d0cf77b009bb)
+    com.unity.analytics@3.8.2 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.analytics@c9d14a6bdec6)
+    com.unity.collab-proxy@2.14.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.collab-proxy@ac5a9def1e96)
+    com.unity.ide.rider@3.1.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.ide.rider@570989d4a882)
+    com.unity.ide.visualstudio@2.0.26 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.ide.visualstudio@a99d56dec63f)
+    com.unity.inputsystem@1.20.1 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.inputsystem@2436e68c60c4)
+    com.unity.purchasing@4.15.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.purchasing@ffbc76639aab)
+    com.unity.xr.interaction.toolkit@3.7.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.xr.interaction.toolkit@719c272cec30)
+    com.unity.xr.legacyinputhelpers@3.0.1 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.xr.legacyinputhelpers@3f62d634f63b)
+    com.unity.xr.management@4.7.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.xr.management@2ad85c7dd480)
+    com.unity.xr.openxr@1.19.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.xr.openxr@55edf9b26dd2)
+    com.unity.xr.core-utils@2.6.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.xr.core-utils@a8b900321199)
+    com.unity.searcher@4.9.5 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.searcher@a463122f2c00)
+    com.unity.services.core@1.19.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.services.core@7d9f0969b334)
+    com.unity.services.analytics@6.3.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.services.analytics@cde4e6cf92f9)
+    com.unity.profiling.core@1.0.3 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.profiling.core@8a49f7027d06)
+    com.unity.nuget.newtonsoft-json@3.2.2 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.nuget.newtonsoft-json@4dfd81071c64)
+    com.unity.nuget.mono-cecil@1.11.6 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.nuget.mono-cecil@ecb9724e46ff)
+  Built-in packages:
+    com.unity.2d.sprite@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.2d.sprite@7af11878b137)
+    com.unity.2d.tilemap@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.2d.tilemap@4c6661b4631a)
+    com.unity.multiplayer.center@2.1.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.multiplayer.center@cfc2fabe6f69)
+    com.unity.shadergraph@17.6.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.shadergraph@eae1bed04ba5)
+    com.unity.test-framework@1.8.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.test-framework@60031fc92218)
+    com.unity.timeline@6.6.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.timeline@7b3f7ca44a01)
+    com.unity.ugui@2.6.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.ugui@b049a6c3f734)
+    com.unity.modules.accessibility@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.screencapture)
+    com.unity.modules.terrain@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.terrainphysics)
+    com.unity.modules.tetgen@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.tetgen)
+    com.unity.modules.tilemap@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.tilemap)
+    com.unity.modules.timelinefoundation@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.timelinefoundation)
+    com.unity.modules.ui@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.modules.hierarchycore)
+    com.unity.mathematics@1.4.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.mathematics@9c2fa23d2d82)
+    com.unity.ext.nunit@2.1.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.ext.nunit@508b95ff9afe)
+    com.unity.render-pipelines.core@17.6.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.render-pipelines.core@6a66989f2795)
+    com.unity.graph-authoring@1.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.graph-authoring@f8926ccf2c8f)
+    com.unity.burst@2.0.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.burst@c3ed5b778d56)
+    com.unity.collections@6.6.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.collections@b093addfda09)
+    com.unity.test-framework.performance@6.6.0 (location: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.test-framework.performance@6272f70ed558)
+[Package Manager] com.unity.analytics is deprecated: This package is deprecated and won't be compatible with future Unity versions. It will only receive critical updates, with no new features or bug fixes. Migrate to Unity Analytics: https://docs.unity.com/en-us/analytics
+[Package Manager] com.unity.purchasing@4.15.0 is deprecated: Unity IAP 4 is unsupported as of June 8, 2026. IAP 5 is the supported version going forward.
+[Subsystems] Looking for new subsystems at path /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.xr.openxr@55edf9b26dd2
+[Subsystems] Novel subsystem found at Library/PackageCache/com.unity.xr.openxr@55edf9b26dd2/Runtime/UnitySubsystemsManifest.json
+[Subsystems] Discovering subsystems at path /home/antoniogc/Unity/Hub/Editor/6000.6.11f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Assets
+[Subsystems] Discovering subsystems at path /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Library/PackageCache/com.unity.xr.openxr@55edf9b26dd2
+[Subsystems] No descriptors matched for  examples in Library/PackageCache/com.unity.xr.openxr@55edf9b26dd2/Runtime/UnitySubsystemsManifest.json.
+[Subsystems] 1 'inputs' descriptors matched in Library/PackageCache/com.unity.xr.openxr@55edf9b26dd2/Runtime/UnitySubsystemsManifest.json
+[Subsystems] 1 'displays' descriptors matched in Library/PackageCache/com.unity.xr.openxr@55edf9b26dd2/Runtime/UnitySubsystemsManifest.json
+[Subsystems] No descriptors matched for  meshings in Library/PackageCache/com.unity.xr.openxr@55edf9b26dd2/Runtime/UnitySubsystemsManifest.json.
+[Package Manager] Done registering packages in 0.01 seconds
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+Starting: /home/antoniogc/Unity/Hub/Editor/6000.6.11f1/Editor/Data/Tools/BuildPipeline/bee_backend --ipc --defer-dag-verification --dagfile="Library/Bee/2400b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.runtime.interopservices.windowsruntime has duplicate hint path. Ignoring "/home/antoniogc/Unity/Hub/Editor/6000.6.11f1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/Facades/System.Runtime.InteropServices.WindowsRuntime.dll" in favor of "/home/antoniogc/Unity/Hub/Editor/6000.6.11f1/Editor/Data/NetStandard/Extensions/2.0.0/System.Runtime.InteropServices.WindowsRuntime.dll"
+warn: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      Assembly system.componentmodel.composition has duplicate hint path. Ignoring "/home/antoniogc/Unity/Hub/Editor/6000.6.11f1/Editor/Data/UnityReferenceAssemblies/unity-4.8-api/System.ComponentModel.Composition.dll" in favor of "/home/antoniogc/Unity/Hub/Editor/6000.6.11f1/Editor/Data/NetStandard/compat/2.1.0/shims/netfx/System.ComponentModel.Composition.dll"
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 1s850ms
+[1046/1420  0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[1416/1420  1s] Csc Library/Bee/artifacts/2400b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
+Assets/Micromuseo/Editor/Herramientas.cs(21,13): warning CS0618: 'AssetDatabase.ImportPackage(string, bool)' is obsolete: 'Use UnityEditor.AssetPackage.Package.Import(string packagePath, bool interactive) instead.'
+Assets/Micromuseo/Editor/ConfiguracionQuest.cs(54,52): warning CS0618: 'XRGeneralSettings.k_SettingsKey' is obsolete: 'k_SettingsKey is deprecated in XR Plug-in Management 4.7. Use settingsKey instead.'
+Assets/Micromuseo/Editor/ConfiguracionQuest.cs(60,53): warning CS0618: 'XRGeneralSettings.k_SettingsKey' is obsolete: 'k_SettingsKey is deprecated in XR Plug-in Management 4.7. Use settingsKey instead.'
+Assets/Micromuseo/Editor/ConfiguracionQuest.cs(69,49): warning CS0618: 'XRGeneralSettings.AssignedSettings' is obsolete: 'AssignedSettings is deprecated in XR Plug-in Management 4.7. Use Manager instead.'
+[1417/1420  0s] ILPostProcess Library/Bee/artifacts/2400b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/2400b0aE.dag/Assembly-CSharp-Editor.dll, with 136 defines and 402 references
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+1 processor(s) skipped this assembly
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[1418/1420  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+[1419/1420  0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+*** Tundra build success (1.80 seconds), 5 items updated, 1420 evaluated
+Assets/Micromuseo/Editor/Herramientas.cs(21,13): warning CS0618: 'AssetDatabase.ImportPackage(string, bool)' is obsolete: 'Use UnityEditor.AssetPackage.Package.Import(string packagePath, bool interactive) instead.'
+Assets/Micromuseo/Editor/ConfiguracionQuest.cs(54,52): warning CS0618: 'XRGeneralSettings.k_SettingsKey' is obsolete: 'k_SettingsKey is deprecated in XR Plug-in Management 4.7. Use settingsKey instead.'
+Assets/Micromuseo/Editor/ConfiguracionQuest.cs(60,53): warning CS0618: 'XRGeneralSettings.k_SettingsKey' is obsolete: 'k_SettingsKey is deprecated in XR Plug-in Management 4.7. Use settingsKey instead.'
+Assets/Micromuseo/Editor/ConfiguracionQuest.cs(69,49): warning CS0618: 'XRGeneralSettings.AssignedSettings' is obsolete: 'AssignedSettings is deprecated in XR Plug-in Management 4.7. Use Manager instead.'
+Assets/Micromuseo/Editor/ConfiguracionQuest.cs(60,53): warning CS0618: 'XRGeneralSettings.k_SettingsKey' is obsolete: 'k_SettingsKey is deprecated in XR Plug-in Management 4.7. Use settingsKey instead.'
+Assets/Micromuseo/Editor/ConfiguracionQuest.cs(69,49): warning CS0618: 'XRGeneralSettings.AssignedSettings' is obsolete: 'AssignedSettings is deprecated in XR Plug-in Management 4.7. Use Manager instead.'
+Total cache size 33859948
+Total cache size after purge 33859948, took 00:00:00.1174803
+AssetDatabase: script compilation time: 2.764413s
+Begin MonoManager ReloadAssembly
+Symbol file LoadedFromMemory is not a mono symbol file
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Refreshing native plugins compatible for Editor in 2.39 ms, found 0 plugins.
+Native extension for LinuxStandalone target not found
+Native extension for WebGL target not found
+Refreshing native plugins compatible for Editor in 5.16 ms, found 0 plugins.
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  2.506 seconds
+Domain Reload Profiling: 5089ms
+	BeginReloadAssembly (623ms)
+		DisableScriptedObjects (55ms)
+		CreateAndSetChildDomain (219ms)
+	RebuildCommonClasses (20ms)
+	RebuildNativeTypeToScriptingClass (14ms)
+	initialDomainReloadingComplete (130ms)
+	LoadAllAssembliesAndSetupDomain (1793ms)
+		LoadAssemblies (1072ms)
+		TypeCache.Refresh (426ms)
+			TypeCache.ScanAssembly (357ms)
+		AnalyzeDomain (150ms)
+			BuildScriptInfoCaches (138ms)
+			ResolveRequiredComponents (5ms)
+	FinalizeReload (2508ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (5ms)
+			InitializePlatformSupportModulesInManaged (7ms)
+			BeforeProcessingInitializeOnLoad (269ms)
+			ProcessInitializeOnLoadAttributes (702ms)
+			ProcessInitializeOnLoadMethodAttributes (758ms)
+			AfterProcessingInitializeOnLoad (7ms)
+			EditorAssembliesLoaded (8ms)
+		AwakeInstancesAfterBackupRestoration (47ms)
+Starting new worker id: 0 with log in /home/antoniogc/Projects/MICROMUSEO-AJOLOTE/Unity/Logs/AssetImportWorkerHW0.log
+[UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
+[UnityConnectServicesConfig] Service configuration:
+    "servicesConfigBaseUrl": "",
+    "disableServicesWindow": false,
+    "disableUserLogin": false,
+    "entitlementCacheTimeoutInSeconds": 60,
+    "clientConnectTimeoutSec": 60,
+    "clientHandshakeTimeoutSec": 30,
+    "clientResolveEntitlementsTimeoutSec": 30,
+    "clientUpdateLicenseTimeoutSec": 30,
+    "licensingServiceBaseUrl": "",
+    "enableProxyAutoconfig": "false"
+
+Refreshing native plugins compatible for Editor in 3.11 ms, found 0 plugins.
+
+Asset Pipeline Refresh (id=75f03d778404736fa8a4840598316477): Total: 11.055 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=4720 ms
+		Asset DB Callback time: managed=715 ms, native=46 ms
+		Scripting: domain reloads=1, domain reload time=2714 ms, compile time=2775 ms, other=82 ms
+		Project Asset Count: scripts=1712, non-scripts=2406
+		Asset File Changes: new=0, changed=1, moved=0, deleted=0
+		Scan Filter Count: 1
+	InvokeCustomDependenciesCallbacks: 0.082ms
+	InvokePackagesCallback: 13.642ms
+	ApplyChangesToAssetFolders: 1.055ms
+	Scan: 1250.981ms
+	Collect global state as custom dependencies: 14.511ms
+	OnSourceAssetsModified: 1.741ms
+	CategorizeScriptCompilationAssets: 54.875ms
+	ProcessAssetsWithTransientArtifactChanges: 256.855ms
+	CategorizeAssets: 187.644ms
+	CompileScripts: 2775.136ms
+	ImportOutOfDateAssets: 2724.525ms (2537.653ms without children)
+		UnloadImportedAssets: 7.505ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 5.057ms
+		ImportSchedulerStart: 174.307ms
+	PostProcessAllAssets: 725.892ms
+		XRBuildSystem.XRAssetImported 4.651ms
+		VCAutoAddAssetPostprocess 4.007ms
+		PostProcessCallbackCreateDeferredMaterials 0.218ms
+		AssemblyValidation.PostprocessAllAssets 0.081ms
+		ShaderAssetModifiedCallback 0.065ms
+		MonoPostProcessAllAssets: 714.347ms
+			AssetPostprocessor.OnPostprocessAllAssets 429.582ms
+			AssetCallbacks.OnPostprocessAllAssets 87.190ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 32.375ms
+			SyncVS.PostprocessSyncProject 29.747ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 11.514ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 6.775ms
+			SpriteSlicePostprocessor.OnPostprocessAllAssets 6.702ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 4.928ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 4.503ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 4.388ms
+			AssetChangedListener.OnPostprocessAllAssets 4.173ms
+			AssetProcessor.OnPostprocessAllAssets 3.129ms
+			SpriteEditorTexturePostprocessor.OnPostprocessAllAssets 2.490ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 2.454ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 2.355ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.299ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 1.289ms
+			MaterialPostprocessor.OnPostprocessAllAssets 1.236ms
+			InputActionAssetPostprocessor.OnPostprocessAllAssets 1.078ms
+			PostProcessor.OnPostprocessAllAssets 0.908ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.822ms
+			UVCSAssetPostprocessor.OnPostprocessAllAssets 0.697ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.651ms
+			AssetEvents.OnPostprocessAllAssets 0.594ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.563ms
+			InputActionJsonNameModifierAssetProcessor.OnPostprocessAllAssets 0.503ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.441ms
+			SamplePostprocessor.OnPostprocessAllAssets 0.422ms
+			ProjectSettingsPostprocessor.OnPostprocessAllAssets 0.420ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.405ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.324ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.320ms
+			AssetReloadNotifier.OnPostprocessAllAssets 0.310ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.213ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.188ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.186ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.143ms
+	PostAssetChangesProfiler: 22.378ms
+	UnloadStreamsBegin: 3.063ms
+	PersistCurrentRevisions: 1.091ms
+	GenerateScriptTypeHashes: 22.306ms
+	GenerateScriptTypeSerializationHashes: 39.232ms
+	Untracked: 3018.174ms
+
+Application.AssetDatabase Initial Refresh End
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+AutoLocale: current locale expects 'C' but got 'es_MX.UTF-8'Launched and connected shader compiler UnityShaderCompiler after 0.07 seconds
+Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization
+Scanning for USB devices : 5.677ms
+Initializing Unity extensions:
+UpdateMenuTitleForLanguage: 10
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Unity
+Unloading 101 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 6920 unused Assets / (10.3 MB). Loaded Objects now: 7579.
+Memory consumption went from 244.1 MB to 233.8 MB.
+Total: 42.808228 ms (FindLiveObjects: 1.646270 ms CreateObjectMapping: 1.318782 ms MarkObjects: 29.749893 ms  DeleteObjects: 9.545877 ms)
+
+[Micromuseo] TMP Essential Resources ya estaba importado.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Micromuseo.EditorMuseo.Herramientas:PrepararRecursos () (at Assets/Micromuseo/Editor/Herramientas.cs:17)
+Micromuseo.EditorMuseo.Herramientas:ConstruirYCapturar () (at Assets/Micromuseo/Editor/Herramientas.cs:74)
+
+(Filename: Assets/Micromuseo/Editor/Herramientas.cs Line: 17)
+
+Unloading 10 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 1 unused Assets / (1.5 KB). Loaded Objects now: 7594.
+Memory consumption went from 230.9 MB to 230.9 MB.
+Total: 33.760925 ms (FindLiveObjects: 0.694858 ms CreateObjectMapping: 0.800353 ms MarkObjects: 31.699452 ms  DeleteObjects: 0.173675 ms)
+
+[Micromuseo] Modelo ajolote: tamaño (0.79, 0.21, 0.63) m
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Micromuseo.EditorMuseo.ConstructorMicromuseo:ApoyarSobreSoporte (UnityEngine.Transform) (at Assets/Micromuseo/Editor/ConstructorMicromuseo.cs:376)
+Micromuseo.EditorMuseo.ConstructorMicromuseo:CrearPieza (Micromuseo.EditorMuseo.ConstructorMicromuseo/DefPieza,int,UnityEngine.Transform) (at Assets/Micromuseo/Editor/ConstructorMicromuseo.cs:198)
+Micromuseo.EditorMuseo.ConstructorMicromuseo/<>c__DisplayClass6_0:<ConstruirEscena>b__0 (Micromuseo.EditorMuseo.ConstructorMicromuseo/DefPieza,int) (at Assets/Micromuseo/Editor/ConstructorMicromuseo.cs:61)
+System.Linq.Enumerable/<SelectIterator>d__154`2<Micromuseo.EditorMuseo.ConstructorMicromuseo/DefPieza, Micromuseo.Pieza>:MoveNext ()
+System.Collections.Generic.LargeArrayBuilder`1<Micromuseo.Pieza>:AddRange (System.Collections.Generic.IEnumerable`1<Micromuseo.Pieza>)
+System.Collections.Generic.EnumerableHelpers:ToArray<Micromuseo.Pieza> (System.Collections.Generic.IEnumerable`1<Micromuseo.Pieza>)
+System.Linq.Enumerable:ToArray<Micromuseo.Pieza> (System.Collections.Generic.IEnumerable`1<Micromuseo.Pieza>)
+Micromuseo.EditorMuseo.ConstructorMicromuseo:ConstruirEscena () (at Assets/Micromuseo/Editor/ConstructorMicromuseo.cs:61)
+Micromuseo.EditorMuseo.Herramientas:ConstruirYCapturar () (at Assets/Micromuseo/Editor/Herramientas.cs:75)
+
+(Filename: Assets/Micromuseo/Editor/ConstructorMicromuseo.cs Line: 376)
+
+[Micromuseo] Modelo adn: tamaño (0.32, 0.67, 0.32) m
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Micromuseo.EditorMuseo.ConstructorMicromuseo:ApoyarSobreSoporte (UnityEngine.Transform) (at Assets/Micromuseo/Editor/ConstructorMicromuseo.cs:376)
+Micromuseo.EditorMuseo.ConstructorMicromuseo:CrearPieza (Micromuseo.EditorMuseo.ConstructorMicromuseo/DefPieza,int,UnityEngine.Transform) (at Assets/Micromuseo/Editor/ConstructorMicromuseo.cs:198)
+Micromuseo.EditorMuseo.ConstructorMicromuseo/<>c__DisplayClass6_0:<ConstruirEscena>b__0 (Micromuseo.EditorMuseo.ConstructorMicromuseo/DefPieza,int) (at Assets/Micromuseo/Editor/ConstructorMicromuseo.cs:61)
+System.Linq.Enumerable/<SelectIterator>d__154`2<Micromuseo.EditorMuseo.ConstructorMicromuseo/DefPieza, Micromuseo.Pieza>:MoveNext ()
+System.Collections.Generic.LargeArrayBuilder`1<Micromuseo.Pieza>:AddRange (System.Collections.Generic.IEnumerable`1<Micromuseo.Pieza>)
+System.Collections.Generic.EnumerableHelpers:ToArray<Micromuseo.Pieza> (System.Collections.Generic.IEnumerable`1<Micromuseo.Pieza>)
+System.Linq.Enumerable:ToArray<Micromuseo.Pieza> (System.Collections.Generic.IEnumerable`1<Micromuseo.Pieza>)
+Micromuseo.EditorMuseo.ConstructorMicromuseo:ConstruirEscena () (at Assets/Micromuseo/Editor/ConstructorMicromuseo.cs:61)
+Micromuseo.EditorMuseo.Herramientas:ConstruirYCapturar () (at Assets/Micromuseo/Editor/Herramientas.cs:75)
+
+(Filename: Assets/Micromuseo/Editor/ConstructorMicromuseo.cs Line: 376)
+
+[Micromuseo] Modelo trajinera: tamaño (0.53, 0.26, 0.61) m
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Micromuseo.EditorMuseo.ConstructorMicromuseo:ApoyarSobreSoporte (UnityEngine.Transform) (at Assets/Micromuseo/Editor/ConstructorMicromuseo.cs:376)
+Micromuseo.EditorMuseo.ConstructorMicromuseo:CrearPieza (Micromuseo.EditorMuseo.ConstructorMicromuseo/DefPieza,int,UnityEngine.Transform) (at Assets/Micromuseo/Editor/ConstructorMicromuseo.cs:198)
+Micromuseo.EditorMuseo.ConstructorMicromuseo/<>c__DisplayClass6_0:<ConstruirEscena>b__0 (Micromuseo.EditorMuseo.ConstructorMicromuseo/DefPieza,int) (at Assets/Micromuseo/Editor/ConstructorMicromuseo.cs:61)
+System.Linq.Enumerable/<SelectIterator>d__154`2<Micromuseo.EditorMuseo.ConstructorMicromuseo/DefPieza, Micromuseo.Pieza>:MoveNext ()
+System.Collections.Generic.LargeArrayBuilder`1<Micromuseo.Pieza>:AddRange (System.Collections.Generic.IEnumerable`1<Micromuseo.Pieza>)
+System.Collections.Generic.EnumerableHelpers:ToArray<Micromuseo.Pieza> (System.Collections.Generic.IEnumerable`1<Micromuseo.Pieza>)
+System.Linq.Enumerable:ToArray<Micromuseo.Pieza> (System.Collections.Generic.IEnumerable`1<Micromuseo.Pieza>)
+Micromuseo.EditorMuseo.ConstructorMicromuseo:ConstruirEscena () (at Assets/Micromuseo/Editor/ConstructorMicromuseo.cs:61)
+Micromuseo.EditorMuseo.Herramientas:ConstruirYCapturar () (at Assets/Micromuseo/Editor/Herramientas.cs:75)
+
+(Filename: Assets/Micromuseo/Editor/ConstructorMicromuseo.cs Line: 376)
+
+Importing 'GUID: 900b0a9ec5a1924d19b6c8abfd33707d - Path: Assets/Micromuseo/Materiales/Alfombra.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 900b0a9ec5a1924d19b6c8abfd33707d' -> (Import Result ID: '4327c8991d95b345419d5346e0eb7a79') in 0.013 seconds [static dependencies only]. Details - ImportResultOutputID=7d7e358b7359d3a292d371c881f618f5 DependenciesID=793d135ab64fd88d65de23e8d1332527 StaticDependenciesID=45b29494ca7bb63ecb4efe06eea02bbc 
+Importing 'GUID: a0452d9e57a9fcf25bd2b183c80be025 - Path: Assets/Micromuseo/Materiales/Tablero.mat' with importer (NativeFormatImporter)
+Imported 'GUID: a0452d9e57a9fcf25bd2b183c80be025' -> (Import Result ID: 'd8403120c0caea752caff7d5b8547fc4') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=23ad835a894fbde580622bfecebfa20c DependenciesID=5c42a2cd3fcd3723644af13615b36067 StaticDependenciesID=b284d9e9b1bcbe553e9672af31828bd0 
+Importing 'GUID: 11dd3685c6a1ea07892174298e0ae1fa - Path: Assets/Micromuseo/Materiales/Mural.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 11dd3685c6a1ea07892174298e0ae1fa' -> (Import Result ID: '273a8753b76c3ff3c9c20430169d7c61') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=be915854f9807112f2d0046a6940a902 DependenciesID=32eed42176c9d0405c18b67f95f162ff StaticDependenciesID=2bab5ac1e64598aaf230e18919b37f02 
+Importing 'GUID: 42d2862aa08e2e2cda93dc1a69ad2ada - Path: Assets/Micromuseo/Materiales/Aro trajinera.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 42d2862aa08e2e2cda93dc1a69ad2ada' -> (Import Result ID: 'f7f4025e29dd46217ffefb2a14b081db') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=131b39bc540c8f8da7d13a48e0474cb4 DependenciesID=70d862640d822c39f9116bbe6064e427 StaticDependenciesID=7e78b3bcd9745241111fb4209131f249 
+Importing 'GUID: 142ae15960425f5c9b6a6928dd763e5f - Path: Assets/Micromuseo/Materiales/MuroFondo.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 142ae15960425f5c9b6a6928dd763e5f' -> (Import Result ID: '5c7783f3dcbeefdaa17f790d267ce73a') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=3e425a4b56c49b6023aba75b62923200 DependenciesID=afc6e29f62815e32e7733a168b07ff70 StaticDependenciesID=79083ef0361e503cb95709afd774ae04 
+Importing 'GUID: 74f7f9544c186e7f3b5cd7b592c6f2f7 - Path: Assets/Micromuseo/Materiales/Muro.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 74f7f9544c186e7f3b5cd7b592c6f2f7' -> (Import Result ID: '27a9149aba88f9cc6d0d1bff9ebb31b4') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=2de4b06dd25d70a8e3a652bc52167f46 DependenciesID=31763096dcce98d95d105c8b492cf8db StaticDependenciesID=9d9e8fe5a568e64e09c98ae95ad96b3f 
+Importing 'GUID: a416e29d5e44bbfe89bcc2c2a067441a - Path: Assets/Micromuseo/Materiales/Placa trajinera.mat' with importer (NativeFormatImporter)
+Imported 'GUID: a416e29d5e44bbfe89bcc2c2a067441a' -> (Import Result ID: '0b26256db779136aa08df429df491aa9') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=f3d720a558d7f4186740c74802e8f83f DependenciesID=be679ae2cc368f225287b5d6b989faf1 StaticDependenciesID=ecf57b884b2828d1b30ad2e01e81f0cb 
+Importing 'GUID: b41bd6c23e46c09f0adc7ecc3ba3d6ba - Path: Assets/Micromuseo/Materiales/Techo.mat' with importer (NativeFormatImporter)
+Imported 'GUID: b41bd6c23e46c09f0adc7ecc3ba3d6ba' -> (Import Result ID: 'd6b9108bf7a6d10f562cc9da615c61b1') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=787d4c001647ed7db54fb9d4e71114e2 DependenciesID=084af021c7277e1c55817e4e0a371a57 StaticDependenciesID=457f9f08ca021e096d7787ac9c8649a0 
+Importing 'GUID: b66c654a130f10033ba4de2b8042d794 - Path: Assets/Micromuseo/Materiales/Aro ajolote.mat' with importer (NativeFormatImporter)
+Imported 'GUID: b66c654a130f10033ba4de2b8042d794' -> (Import Result ID: 'e219158aab1cd0b23145bdab069558a5') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=e926d0fd0969df93cd6f4924cb1854fc DependenciesID=add56c59f77ecef7fb8974800cdba017 StaticDependenciesID=6ffc1519d76f123eed0e8c423f51200b 
+Importing 'GUID: c75a02642af0e924bb3cf8dce110ce8c - Path: Assets/Micromuseo/Materiales/Acento F6B3C2.mat' with importer (NativeFormatImporter)
+Imported 'GUID: c75a02642af0e924bb3cf8dce110ce8c' -> (Import Result ID: '8b2bc23a4c0a7bafbb625211d235ba7c') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=fdae71c422011fcce941f9a55b40ab17 DependenciesID=16d7dbbcfd2cd98d435285e861acc4a4 StaticDependenciesID=c3d6dae63cbada78c712e1491784dc0f 
+Importing 'GUID: 384321c75112d781382c96507fa1e60a - Path: Assets/Micromuseo/Materiales/Peana.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 384321c75112d781382c96507fa1e60a' -> (Import Result ID: '645e5a433f9a6358f267443010891571') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=809b7482d7b4695f418812577e232d3e DependenciesID=511d9fdaac5aaafa86a3c8d8df22dcdc StaticDependenciesID=37530ed1d2236081d3a01623cd507203 
+Importing 'GUID: 396736e1ee9ae21d48926d25a6424370 - Path: Assets/Micromuseo/Materiales/Placa ajolote.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 396736e1ee9ae21d48926d25a6424370' -> (Import Result ID: '50d347e2f960cc55d1429be97dd7d7bb') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=907b8be824c402b9269fd52ba30fb1a0 DependenciesID=7353c3947bb213d0553c358836c3c363 StaticDependenciesID=f80c645b2144c198b4843cff47f45beb 
+Importing 'GUID: 99dce0d689ca16e8a99897c46b9e98af - Path: Assets/Micromuseo/Materiales/Aro adn.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 99dce0d689ca16e8a99897c46b9e98af' -> (Import Result ID: 'c764f0321e74f03c8ca4829bf23b58b6') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=e3b7a699fc5db4a14019d85e8d6b4bca DependenciesID=df9067b4e8dee5e8d0a98671f3f1cb93 StaticDependenciesID=44904fed83f1ed9d8e578b5fe921fcff 
+Importing 'GUID: 0a21e7feecb885ccc98e63f633624ed5 - Path: Assets/Micromuseo/Materiales/Piso.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 0a21e7feecb885ccc98e63f633624ed5' -> (Import Result ID: '30c68dda21ef5f3548cbb177eebe1132') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=09ee5449be9df02907636c30e04c6ed9 DependenciesID=a66821e0daf77d459d2e986f10c65eba StaticDependenciesID=2750132a15cc9ef670c4e3d5fe1da89a 
+Importing 'GUID: 1a232ab7dfcdd6ae4918dfafb6519b4d - Path: Assets/Micromuseo/Materiales/Botón.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 1a232ab7dfcdd6ae4918dfafb6519b4d' -> (Import Result ID: '10a2050e303f1656f51e797141083ac3') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=437b98bebc54458f5e1c7a5664af4613 DependenciesID=c1f0196e4355375db31ceef167170c93 StaticDependenciesID=eda7fa06f6c3ed14461190c2a67fd52c 
+Importing 'GUID: 3a8f0e2fa8b856d06bd184dc169b1aaf - Path: Assets/Micromuseo/Materiales/Placa adn.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 3a8f0e2fa8b856d06bd184dc169b1aaf' -> (Import Result ID: '9c398ab0f82b0b592d98356e147df6b2') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=83f027f111c9630a4fa9809667730f22 DependenciesID=0a571212aea2c128adc898b31615fc30 StaticDependenciesID=9b8f5212aa5683d453e51bb123f343bb 
+Importing 'GUID: 0ef629be5ca2f7432b4b433cc9a1667f - Path: Assets/Micromuseo/Materiales/Pedestal.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 0ef629be5ca2f7432b4b433cc9a1667f' -> (Import Result ID: 'd477d23d694a71f47ff524cc6da2d46c') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=7cbb30195fdc37127d9f51673d1f7ad9 DependenciesID=1cac0ee9cdec33e4fc314b81017e399c StaticDependenciesID=2c61adb80934b26d4cf571ca3d938059 
+Importing 'GUID: de8b6e9d658c652709c916d0a2b79126 - Path: Assets/Micromuseo/Materiales/Acento 3FC1C9.mat' with importer (NativeFormatImporter)
+Imported 'GUID: de8b6e9d658c652709c916d0a2b79126' -> (Import Result ID: '2c7064919f5cb8a6a267ee0d6b52c0ab') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=e5f20b80065da631d02157f51b8cbd60 DependenciesID=6e3aec214914f06eeb89889890026d82 StaticDependenciesID=02448fda6f427cdb9dc7eebac2dd4638 
+Importing 'GUID: 9f9b6094e974c48b3ac43516b212d2ae - Path: Assets/Micromuseo/Materiales/Panel.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 9f9b6094e974c48b3ac43516b212d2ae' -> (Import Result ID: 'e5b1fc142788978b7d716e956336637c') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=82efcec5bcaf3a665174c29dbf6daaaa DependenciesID=2ce89c7e25abd5843eb4b5887cd5e165 StaticDependenciesID=e80c6f958d443fbc033e849d51fb23ad 
+Importing 'GUID: bf78992fa2d0bed0dae4738e6d1898bc - Path: Assets/Micromuseo/Materiales/Acento F2C14E.mat' with importer (NativeFormatImporter)
+Imported 'GUID: bf78992fa2d0bed0dae4738e6d1898bc' -> (Import Result ID: '7e829933ee1fa025d8faba8b3c1f9d75') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=dd17e5c9524058c75357f26884a33bf2 DependenciesID=ce150ecb10a281bf48af65268d78d474 StaticDependenciesID=aac30a8c92dbdc6f46018a5458f343ec 
+Refreshing native plugins compatible for Editor in 2.18 ms, found 0 plugins.
+Asset Pipeline Refresh (id=4ad1f844a29d79610bc03bf639d290c6): Total: 0.148 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: ac02451995a64eabd90df06a062cfebc - Path: Assets/Micromuseo/Escenas/Micromuseo.unity' with importer (DefaultImporter)
+Imported 'GUID: ac02451995a64eabd90df06a062cfebc' -> (Import Result ID: '84f82ddd76fd3e73a73cb1de7b13f6b2') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=52c10997f1c75830929110a83a769301 DependenciesID=a5fd11a5727bfa7fe8a306acfe258414 StaticDependenciesID=3a6e3b1d0050c64b43f84b19b9a48f27 
+Refreshing native plugins compatible for Editor in 2.09 ms, found 0 plugins.
+Asset Pipeline Refresh (id=753900e1db1d3737a986337113b69388): Total: 0.046 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[Micromuseo] Escena construida en Assets/Micromuseo/Escenas/Micromuseo.unity (rig: XR Origin (XR Rig))
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Micromuseo.EditorMuseo.ConstructorMicromuseo:ConstruirEscena () (at Assets/Micromuseo/Editor/ConstructorMicromuseo.cs:69)
+Micromuseo.EditorMuseo.Herramientas:ConstruirYCapturar () (at Assets/Micromuseo/Editor/Herramientas.cs:75)
+
+(Filename: Assets/Micromuseo/Editor/ConstructorMicromuseo.cs Line: 69)
+
+Opening scene 'Assets/Micromuseo/Escenas/Micromuseo.unity'
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/Micromuseo/Escenas/Micromuseo.unity'
+	Deserialize:            27.874 ms
+	Integration:            60.346 ms
+	Integration of assets:  0.100 ms
+	Thread Wait Time:       -0.064 ms
+	Total Operation Time:   88.256 ms
+Unloading 45 unused Assets / (47.1 KB). Loaded Objects now: 8706.
+Memory consumption went from 237.3 MB to 237.3 MB.
+Total: 32.825418 ms (FindLiveObjects: 1.399165 ms CreateObjectMapping: 0.555096 ms MarkObjects: 29.786853 ms  DeleteObjects: 0.495058 ms)
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material () (at /home/bokken/build/output/unity/unity/Runtime/Export/Graphics/GraphicsRenderers.bindings.cs:180)
+Micromuseo.Colores:Pintar (UnityEngine.Renderer,UnityEngine.Color,UnityEngine.Color) (at Assets/Micromuseo/Scripts/Colores.cs:14)
+Micromuseo.Pieza:Configurar (Micromuseo.InfoPieza,int) (at Assets/Micromuseo/Scripts/Pieza.cs:67)
+Micromuseo.GestorMuseo:AplicarContenido () (at Assets/Micromuseo/Scripts/GestorMuseo.cs:67)
+Micromuseo.EditorMuseo.Herramientas:Capturas () (at Assets/Micromuseo/Editor/Herramientas.cs:35)
+Micromuseo.EditorMuseo.Herramientas:ConstruirYCapturar () (at Assets/Micromuseo/Editor/Herramientas.cs:76)
+
+[Assets/Micromuseo/Scripts/Pieza.cs line 67]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material () (at /home/bokken/build/output/unity/unity/Runtime/Export/Graphics/GraphicsRenderers.bindings.cs:180)
+Micromuseo.Colores:Pintar (UnityEngine.Renderer,UnityEngine.Color,UnityEngine.Color) (at Assets/Micromuseo/Scripts/Colores.cs:14)
+Micromuseo.Pieza:PintarAro () (at Assets/Micromuseo/Scripts/Pieza.cs:131)
+Micromuseo.Pieza:Restablecer () (at Assets/Micromuseo/Scripts/Pieza.cs:100)
+Micromuseo.Pieza:Configurar (Micromuseo.InfoPieza,int) (at Assets/Micromuseo/Scripts/Pieza.cs:68)
+Micromuseo.GestorMuseo:AplicarContenido () (at Assets/Micromuseo/Scripts/GestorMuseo.cs:67)
+Micromuseo.EditorMuseo.Herramientas:Capturas () (at Assets/Micromuseo/Editor/Herramientas.cs:35)
+Micromuseo.EditorMuseo.Herramientas:ConstruirYCapturar () (at Assets/Micromuseo/Editor/Herramientas.cs:76)
+
+[Assets/Micromuseo/Scripts/Pieza.cs line 131]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material () (at /home/bokken/build/output/unity/unity/Runtime/Export/Graphics/GraphicsRenderers.bindings.cs:180)
+Micromuseo.Colores:Pintar (UnityEngine.Renderer,UnityEngine.Color,UnityEngine.Color) (at Assets/Micromuseo/Scripts/Colores.cs:14)
+Micromuseo.Pieza:PintarPlaca () (at Assets/Micromuseo/Scripts/Pieza.cs:139)
+Micromuseo.Pieza:Restablecer () (at Assets/Micromuseo/Scripts/Pieza.cs:101)
+Micromuseo.Pieza:Configurar (Micromuseo.InfoPieza,int) (at Assets/Micromuseo/Scripts/Pieza.cs:68)
+Micromuseo.GestorMuseo:AplicarContenido () (at Assets/Micromuseo/Scripts/GestorMuseo.cs:67)
+Micromuseo.EditorMuseo.Herramientas:Capturas () (at Assets/Micromuseo/Editor/Herramientas.cs:35)
+Micromuseo.EditorMuseo.Herramientas:ConstruirYCapturar () (at Assets/Micromuseo/Editor/Herramientas.cs:76)
+
+[Assets/Micromuseo/Scripts/Pieza.cs line 139]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material () (at /home/bokken/build/output/unity/unity/Runtime/Export/Graphics/GraphicsRenderers.bindings.cs:180)
+Micromuseo.Colores:Pintar (UnityEngine.Renderer,UnityEngine.Color,UnityEngine.Color) (at Assets/Micromuseo/Scripts/Colores.cs:14)
+Micromuseo.Pieza:Configurar (Micromuseo.InfoPieza,int) (at Assets/Micromuseo/Scripts/Pieza.cs:67)
+Micromuseo.GestorMuseo:AplicarContenido () (at Assets/Micromuseo/Scripts/GestorMuseo.cs:67)
+Micromuseo.EditorMuseo.Herramientas:Capturas () (at Assets/Micromuseo/Editor/Herramientas.cs:35)
+Micromuseo.EditorMuseo.Herramientas:ConstruirYCapturar () (at Assets/Micromuseo/Editor/Herramientas.cs:76)
+
+[Assets/Micromuseo/Scripts/Pieza.cs line 67]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material () (at /home/bokken/build/output/unity/unity/Runtime/Export/Graphics/GraphicsRenderers.bindings.cs:180)
+Micromuseo.Colores:Pintar (UnityEngine.Renderer,UnityEngine.Color,UnityEngine.Color) (at Assets/Micromuseo/Scripts/Colores.cs:14)
+Micromuseo.Pieza:PintarAro () (at Assets/Micromuseo/Scripts/Pieza.cs:131)
+Micromuseo.Pieza:Restablecer () (at Assets/Micromuseo/Scripts/Pieza.cs:100)
+Micromuseo.Pieza:Configurar (Micromuseo.InfoPieza,int) (at Assets/Micromuseo/Scripts/Pieza.cs:68)
+Micromuseo.GestorMuseo:AplicarContenido () (at Assets/Micromuseo/Scripts/GestorMuseo.cs:67)
+Micromuseo.EditorMuseo.Herramientas:Capturas () (at Assets/Micromuseo/Editor/Herramientas.cs:35)
+Micromuseo.EditorMuseo.Herramientas:ConstruirYCapturar () (at Assets/Micromuseo/Editor/Herramientas.cs:76)
+
+[Assets/Micromuseo/Scripts/Pieza.cs line 131]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material () (at /home/bokken/build/output/unity/unity/Runtime/Export/Graphics/GraphicsRenderers.bindings.cs:180)
+Micromuseo.Colores:Pintar (UnityEngine.Renderer,UnityEngine.Color,UnityEngine.Color) (at Assets/Micromuseo/Scripts/Colores.cs:14)
+Micromuseo.Pieza:PintarPlaca () (at Assets/Micromuseo/Scripts/Pieza.cs:139)
+Micromuseo.Pieza:Restablecer () (at Assets/Micromuseo/Scripts/Pieza.cs:101)
+Micromuseo.Pieza:Configurar (Micromuseo.InfoPieza,int) (at Assets/Micromuseo/Scripts/Pieza.cs:68)
+Micromuseo.GestorMuseo:AplicarContenido () (at Assets/Micromuseo/Scripts/GestorMuseo.cs:67)
+Micromuseo.EditorMuseo.Herramientas:Capturas () (at Assets/Micromuseo/Editor/Herramientas.cs:35)
+Micromuseo.EditorMuseo.Herramientas:ConstruirYCapturar () (at Assets/Micromuseo/Editor/Herramientas.cs:76)
+
+[Assets/Micromuseo/Scripts/Pieza.cs line 139]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material () (at /home/bokken/build/output/unity/unity/Runtime/Export/Graphics/GraphicsRenderers.bindings.cs:180)
+Micromuseo.Colores:Pintar (UnityEngine.Renderer,UnityEngine.Color,UnityEngine.Color) (at Assets/Micromuseo/Scripts/Colores.cs:14)
+Micromuseo.Pieza:Configurar (Micromuseo.InfoPieza,int) (at Assets/Micromuseo/Scripts/Pieza.cs:67)
+Micromuseo.GestorMuseo:AplicarContenido () (at Assets/Micromuseo/Scripts/GestorMuseo.cs:67)
+Micromuseo.EditorMuseo.Herramientas:Capturas () (at Assets/Micromuseo/Editor/Herramientas.cs:35)
+Micromuseo.EditorMuseo.Herramientas:ConstruirYCapturar () (at Assets/Micromuseo/Editor/Herramientas.cs:76)
+
+[Assets/Micromuseo/Scripts/Pieza.cs line 67]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material () (at /home/bokken/build/output/unity/unity/Runtime/Export/Graphics/GraphicsRenderers.bindings.cs:180)
+Micromuseo.Colores:Pintar (UnityEngine.Renderer,UnityEngine.Color,UnityEngine.Color) (at Assets/Micromuseo/Scripts/Colores.cs:14)
+Micromuseo.Pieza:PintarAro () (at Assets/Micromuseo/Scripts/Pieza.cs:131)
+Micromuseo.Pieza:Restablecer () (at Assets/Micromuseo/Scripts/Pieza.cs:100)
+Micromuseo.Pieza:Configurar (Micromuseo.InfoPieza,int) (at Assets/Micromuseo/Scripts/Pieza.cs:68)
+Micromuseo.GestorMuseo:AplicarContenido () (at Assets/Micromuseo/Scripts/GestorMuseo.cs:67)
+Micromuseo.EditorMuseo.Herramientas:Capturas () (at Assets/Micromuseo/Editor/Herramientas.cs:35)
+Micromuseo.EditorMuseo.Herramientas:ConstruirYCapturar () (at Assets/Micromuseo/Editor/Herramientas.cs:76)
+
+[Assets/Micromuseo/Scripts/Pieza.cs line 131]
+
+Instantiating material due to calling renderer.material during edit mode. This will leak materials into the scene. You most likely want to use renderer.sharedMaterial instead.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.Renderer:GetMaterial ()
+UnityEngine.Renderer:get_material () (at /home/bokken/build/output/unity/unity/Runtime/Export/Graphics/GraphicsRenderers.bindings.cs:180)
+Micromuseo.Colores:Pintar (UnityEngine.Renderer,UnityEngine.Color,UnityEngine.Color) (at Assets/Micromuseo/Scripts/Colores.cs:14)
+Micromuseo.Pieza:PintarPlaca () (at Assets/Micromuseo/Scripts/Pieza.cs:139)
+Micromuseo.Pieza:Restablecer () (at Assets/Micromuseo/Scripts/Pieza.cs:101)
+Micromuseo.Pieza:Configurar (Micromuseo.InfoPieza,int) (at Assets/Micromuseo/Scripts/Pieza.cs:68)
+Micromuseo.GestorMuseo:AplicarContenido () (at Assets/Micromuseo/Scripts/GestorMuseo.cs:67)
+Micromuseo.EditorMuseo.Herramientas:Capturas () (at Assets/Micromuseo/Editor/Herramientas.cs:35)
+Micromuseo.EditorMuseo.Herramientas:ConstruirYCapturar () (at Assets/Micromuseo/Editor/Herramientas.cs:76)
+
+[Assets/Micromuseo/Scripts/Pieza.cs line 139]
+
+[Micromuseo] Capturas guardadas en Unity/Capturas/
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Micromuseo.EditorMuseo.Herramientas:Capturas () (at Assets/Micromuseo/Editor/Herramientas.cs:68)
+Micromuseo.EditorMuseo.Herramientas:ConstruirYCapturar () (at Assets/Micromuseo/Editor/Herramientas.cs:76)
+
+(Filename: Assets/Micromuseo/Editor/Herramientas.cs Line: 68)
+
+Batchmode quit successfully invoked - shutting down!
+Curl error 42: Callback aborted
+Clearing [LiberationSans SDF - Fallback] dynamic font asset data.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+TMPro.EditorEventCallbacks/<>c:<InitializeFontAssetResourceChangeCallBacks>b__0_0 () (at ./Library/PackageCache/com.unity.ugui@b049a6c3f734/Editor/TMP/TMP_EditorResourceManager.cs:36)
+UnityEditor.EditorApplication:Internal_EditorApplicationQuit () (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:128)
+
+(Filename: ./Library/PackageCache/com.unity.ugui@b049a6c3f734/Editor/TMP/TMP_EditorResourceManager.cs Line: 36)
+
+Importing 'GUID: 900b0a9ec5a1924d19b6c8abfd33707d - Path: Assets/Micromuseo/Materiales/Alfombra.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 900b0a9ec5a1924d19b6c8abfd33707d' -> (Import Result ID: '955ae4fe0f9a8ccccbad1fcbc2a9c9ec') in 0.005 seconds [static dependencies only]. Details - ImportResultOutputID=7d7e358b7359d3a292d371c881f618f5 DependenciesID=d62d832fde97bc4211317b042b2d1470 StaticDependenciesID=0deedb122018c13f123be29e620e39e7 
+Importing 'GUID: a0452d9e57a9fcf25bd2b183c80be025 - Path: Assets/Micromuseo/Materiales/Tablero.mat' with importer (NativeFormatImporter)
+Imported 'GUID: a0452d9e57a9fcf25bd2b183c80be025' -> (Import Result ID: '8ae654a8e54c711fec8c136d89e569de') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=23ad835a894fbde580622bfecebfa20c DependenciesID=c89905fcb36b30d8d66c4c89120c6142 StaticDependenciesID=cd2d2b33b850b44c12a6483e5feef510 
+Importing 'GUID: 11dd3685c6a1ea07892174298e0ae1fa - Path: Assets/Micromuseo/Materiales/Mural.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 11dd3685c6a1ea07892174298e0ae1fa' -> (Import Result ID: 'd1695cf1bdfa5d6a3c21ff0f0f452f06') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=be915854f9807112f2d0046a6940a902 DependenciesID=8ba872bd162a83a467f86da5810753f7 StaticDependenciesID=dd153678fb6ca0fc7075409a5231ce5a 
+Importing 'GUID: 42d2862aa08e2e2cda93dc1a69ad2ada - Path: Assets/Micromuseo/Materiales/Aro trajinera.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 42d2862aa08e2e2cda93dc1a69ad2ada' -> (Import Result ID: '84aa1f042776c9d6f0322cb2dbaaed14') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=131b39bc540c8f8da7d13a48e0474cb4 DependenciesID=919c364a1867c63e4bd64801a00ab498 StaticDependenciesID=3d75c86d7934687f77e165aa415cd151 
+Importing 'GUID: 142ae15960425f5c9b6a6928dd763e5f - Path: Assets/Micromuseo/Materiales/MuroFondo.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 142ae15960425f5c9b6a6928dd763e5f' -> (Import Result ID: '9dca1ca5e602507968f5d838519a2fa0') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=3e425a4b56c49b6023aba75b62923200 DependenciesID=fcadb6b1c0ea24dd82503def2e87bd49 StaticDependenciesID=4ee98ba893b0c6ea33455e84e661df00 
+Importing 'GUID: 74f7f9544c186e7f3b5cd7b592c6f2f7 - Path: Assets/Micromuseo/Materiales/Muro.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 74f7f9544c186e7f3b5cd7b592c6f2f7' -> (Import Result ID: '607acd04b360facbcf21f89787817e94') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=2de4b06dd25d70a8e3a652bc52167f46 DependenciesID=a92e1bbdf66b5431808e8ab0382cb242 StaticDependenciesID=42a000bc4bfafec6882ba2cae0cacd25 
+Importing 'GUID: a416e29d5e44bbfe89bcc2c2a067441a - Path: Assets/Micromuseo/Materiales/Placa trajinera.mat' with importer (NativeFormatImporter)
+Imported 'GUID: a416e29d5e44bbfe89bcc2c2a067441a' -> (Import Result ID: '158b6181ac3c68147fb29eecc25348fc') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=f3d720a558d7f4186740c74802e8f83f DependenciesID=fa9caf8ed077ce22e6477e8a23a2b77f StaticDependenciesID=f3f7b6b35bf4f67474db17bb239ffbce 
+Importing 'GUID: b41bd6c23e46c09f0adc7ecc3ba3d6ba - Path: Assets/Micromuseo/Materiales/Techo.mat' with importer (NativeFormatImporter)
+Imported 'GUID: b41bd6c23e46c09f0adc7ecc3ba3d6ba' -> (Import Result ID: '9416eba7baba739590f7129b10fa29c9') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=787d4c001647ed7db54fb9d4e71114e2 DependenciesID=02758878f4a9e51ad94247953be899f0 StaticDependenciesID=f38594e836e3c42b7bacaa4196828043 
+Importing 'GUID: b66c654a130f10033ba4de2b8042d794 - Path: Assets/Micromuseo/Materiales/Aro ajolote.mat' with importer (NativeFormatImporter)
+Imported 'GUID: b66c654a130f10033ba4de2b8042d794' -> (Import Result ID: '59adba6264c36b5409c8cc9fae66ad94') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=e926d0fd0969df93cd6f4924cb1854fc DependenciesID=3e0a505d4b11bbbeec9d2bb42dcb4e6a StaticDependenciesID=2a3da351e871a08f36041958f4f65a6a 
+Importing 'GUID: c75a02642af0e924bb3cf8dce110ce8c - Path: Assets/Micromuseo/Materiales/Acento F6B3C2.mat' with importer (NativeFormatImporter)
+Imported 'GUID: c75a02642af0e924bb3cf8dce110ce8c' -> (Import Result ID: '526c61808ba21e33e09cba69cde620b3') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=fdae71c422011fcce941f9a55b40ab17 DependenciesID=b97298b43a385d948b0cb5dfe3863475 StaticDependenciesID=6adfe227b3ed2133b1ecabea2b3fb0dd 
+Importing 'GUID: 384321c75112d781382c96507fa1e60a - Path: Assets/Micromuseo/Materiales/Peana.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 384321c75112d781382c96507fa1e60a' -> (Import Result ID: '6e1cef0a68d9d37f229e43be5927dcee') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=809b7482d7b4695f418812577e232d3e DependenciesID=2cb4da7d34ac248c304cb895bc64ecc2 StaticDependenciesID=7ef653fdc7307c788b86844fc594b6b7 
+Importing 'GUID: 396736e1ee9ae21d48926d25a6424370 - Path: Assets/Micromuseo/Materiales/Placa ajolote.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 396736e1ee9ae21d48926d25a6424370' -> (Import Result ID: '629ef012d7624e16e86c7c4b2754acde') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=907b8be824c402b9269fd52ba30fb1a0 DependenciesID=18d78a45f284b260b8e473db831f82a7 StaticDependenciesID=28221f06fc725fef14dc5d03e2d6c825 
+Importing 'GUID: 99dce0d689ca16e8a99897c46b9e98af - Path: Assets/Micromuseo/Materiales/Aro adn.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 99dce0d689ca16e8a99897c46b9e98af' -> (Import Result ID: 'bb16629c3051d13db15c3526a49936d1') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=e3b7a699fc5db4a14019d85e8d6b4bca DependenciesID=b4bf9c11e606eeb2951fb800a67248f4 StaticDependenciesID=af1daa9725b49630be210336cd56ad3c 
+Importing 'GUID: 0a21e7feecb885ccc98e63f633624ed5 - Path: Assets/Micromuseo/Materiales/Piso.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 0a21e7feecb885ccc98e63f633624ed5' -> (Import Result ID: '29df7f5bba9342ba8f6b510c2ecbe81a') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=09ee5449be9df02907636c30e04c6ed9 DependenciesID=3ce954191817b291b2af817f8df9b647 StaticDependenciesID=b162a9c21852818f949c3416df725e9e 
+Importing 'GUID: 1a232ab7dfcdd6ae4918dfafb6519b4d - Path: Assets/Micromuseo/Materiales/Botón.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 1a232ab7dfcdd6ae4918dfafb6519b4d' -> (Import Result ID: 'aca6e6fab6d638748b07be2e35f93803') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=437b98bebc54458f5e1c7a5664af4613 DependenciesID=97cd86901be5d6e86c3dde8ea3f6b9f3 StaticDependenciesID=362f1973c8908f2fd5fc258c7ad5d8e6 
+Importing 'GUID: 3a8f0e2fa8b856d06bd184dc169b1aaf - Path: Assets/Micromuseo/Materiales/Placa adn.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 3a8f0e2fa8b856d06bd184dc169b1aaf' -> (Import Result ID: 'a22396dc27e1ae1b277ad4e979259a80') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=83f027f111c9630a4fa9809667730f22 DependenciesID=79eda6eacfab185b60781884dc6d76cd StaticDependenciesID=a0d6a53d19742faae22164453b4e19ba 
+Importing 'GUID: 0ef629be5ca2f7432b4b433cc9a1667f - Path: Assets/Micromuseo/Materiales/Pedestal.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 0ef629be5ca2f7432b4b433cc9a1667f' -> (Import Result ID: '7b19e00c3d0e11c8dcdf63c509f7b89a') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=7cbb30195fdc37127d9f51673d1f7ad9 DependenciesID=aebcb379b76fcb445d5aa9db7a66771d StaticDependenciesID=ae0f6ed9e8517e315351c6ffa075b50d 
+Importing 'GUID: de8b6e9d658c652709c916d0a2b79126 - Path: Assets/Micromuseo/Materiales/Acento 3FC1C9.mat' with importer (NativeFormatImporter)
+Imported 'GUID: de8b6e9d658c652709c916d0a2b79126' -> (Import Result ID: '58421d1b465885277e2203e3fd857413') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=e5f20b80065da631d02157f51b8cbd60 DependenciesID=dc9f5abd90beb491d022a4c9650ee88f StaticDependenciesID=a9d667af9ac5a96af62fe92209364cd0 
+Importing 'GUID: 9f9b6094e974c48b3ac43516b212d2ae - Path: Assets/Micromuseo/Materiales/Panel.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 9f9b6094e974c48b3ac43516b212d2ae' -> (Import Result ID: 'aaa201eea52b7c4e963bc5e125507a2a') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=82efcec5bcaf3a665174c29dbf6daaaa DependenciesID=1162e75fdf73270171cfba3affc75440 StaticDependenciesID=3a1a1fae98b088098ab1594b4a6d1ac7 
+Importing 'GUID: bf78992fa2d0bed0dae4738e6d1898bc - Path: Assets/Micromuseo/Materiales/Acento F2C14E.mat' with importer (NativeFormatImporter)
+Imported 'GUID: bf78992fa2d0bed0dae4738e6d1898bc' -> (Import Result ID: 'a02d09fb754ae3840abe250a85a64ed7') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=dd17e5c9524058c75357f26884a33bf2 DependenciesID=0939891f9159ba7a63b56b6217b67f89 StaticDependenciesID=61ea6869cde2c5740ece48e949bd7c6a 
+Importing 'GUID: 2e498d1c8094910479dc3e1b768306a4 - Path: Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 2e498d1c8094910479dc3e1b768306a4' -> (Import Result ID: '632ff03ccef77c9d91eec1e76bcf57f7') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=15c8c079d336d28f621b2cb41a27d1c5 DependenciesID=9e1712e1a89c24953b2e2522391c8636 StaticDependenciesID=f4b9ea77a87a231e44986e0077d3f57a 
+Refreshing native plugins compatible for Editor in 2.55 ms, found 0 plugins.
+Asset Pipeline Refresh (id=05b2002e7390b91dca6c6717a2d124cd): Total: 0.129 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-antoniogc-1.19.0-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-antoniogc-1.19.0 channel disconnected successfully.
+Shut down UDS service system complete
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+debugger-agent: Unable to listen on 68
+Exiting batchmode successfully now!
+[ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 0
+
+SDL leaked 2 allocations
+Turn on UNITY_SDL_ALLOCATION_TRACKING for detailed information.
+VBCSCompilerPreWarmer: requested VBCSCompiler shutdown

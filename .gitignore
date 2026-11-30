@@ -22,3 +22,5 @@ Recursos/audio/*.wav
 Recursos/modelos/preview_*.png
 
 .DS_Store
+Unity/Capturas/
+Unity/.vscode/
