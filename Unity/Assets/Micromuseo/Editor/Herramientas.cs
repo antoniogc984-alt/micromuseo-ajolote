@@ -44,25 +44,35 @@ namespace Micromuseo.EditorMuseo
 
             Guardar(cam, "Capturas/1_bienvenida.png");
 
-            // Simula el estado con fichas visibles y el cierre
+            // Simula cada pieza en el escenario central con su ficha debajo
             gestor.bienvenida.SetActive(false);
             gestor.btnComenzar.gameObject.SetActive(false);
-            gestor.piezas[0].ficha.SetActive(true);
-            Guardar(cam, "Capturas/2_ficha_ajolote.png");
-            gestor.piezas[0].ficha.SetActive(false);
-            gestor.piezas[1].ficha.SetActive(true);
-            Guardar(cam, "Capturas/3_ficha_adn.png");
-            gestor.piezas[1].ficha.SetActive(false);
-            gestor.cierre.SetActive(true);
-            Guardar(cam, "Capturas/4_cierre.png");
-
-            // Acercamientos a cada modelo
+            gestor.aroEscenario.SetActive(true);
             foreach (var p in gestor.piezas)
             {
-                var objetivo = p.soporte.position + Vector3.up * 0.25f;
-                go.transform.position = objetivo + (Vector3.zero - objetivo).normalized * 1.1f + Vector3.up * 0.25f;
-                go.transform.LookAt(objetivo);
-                Guardar(cam, $"Capturas/modelo_{p.id}.png");
+                var pos = p.modelo.localPosition;
+                var esc = p.modelo.localScale;
+                var rot = p.giro.localRotation;
+                p.modelo.position = gestor.escenario.position + Vector3.down * 0.2f;
+                p.modelo.localScale = esc * p.escalaCentro;
+                p.giro.localRotation = Quaternion.Euler(0, 180f - p.transform.eulerAngles.y + 25f, 0);
+                gestor.MostrarFicha(p);
+                Guardar(cam, $"Capturas/2_centro_{p.id}.png");
+                p.modelo.localPosition = pos;
+                p.modelo.localScale = esc;
+                p.giro.localRotation = rot;
+            }
+            gestor.ficha.SetActive(false);
+            gestor.aroEscenario.SetActive(false);
+            gestor.cierre.SetActive(true);
+            Guardar(cam, "Capturas/3_cierre.png");
+            gestor.cierre.SetActive(false);
+
+            // Vistas laterales de la sala
+            foreach (var (nombre, yaw) in new[] { ("izq", -60f), ("der", 60f) })
+            {
+                go.transform.SetPositionAndRotation(new Vector3(0, 1.3f, 0), Quaternion.Euler(5f, yaw, 0));
+                Guardar(cam, $"Capturas/4_lado_{nombre}.png");
             }
             Object.DestroyImmediate(go);
             Debug.Log("[Micromuseo] Capturas guardadas en Unity/Capturas/");

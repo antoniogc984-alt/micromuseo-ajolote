@@ -8,14 +8,24 @@ namespace Micromuseo
 {
     /// <summary>
     /// Recorrido del museo: bienvenida → tres piezas (cada una cuenta una sola vez) → cierre → reinicio.
+    /// Al seleccionar una pieza, vuela al escenario central, su ficha aparece debajo y una voz la narra.
     /// </summary>
     public class GestorMuseo : MonoBehaviour
     {
         [Header("Contenido compartido con la versión web")]
         public TextAsset contenidoJson;
 
-        [Header("Piezas")]
+        [Header("Piezas y escenario central")]
         public Pieza[] piezas;
+        public Transform escenario;
+        public GameObject aroEscenario;
+
+        [Header("Ficha bajo el modelo")]
+        public GameObject ficha;
+        public TMP_Text fichaTitulo;
+        public TMP_Text fichaSubtitulo;
+        public TMP_Text fichaTexto;
+        public Renderer fichaAcento;
 
         [Header("Paneles")]
         public GameObject bienvenida;
@@ -37,12 +47,15 @@ namespace Micromuseo
         public AudioSource ambiente;
         public AudioSource sfxCierre;
         public AudioSource sfxClic;
-        public float esperaCierre = 2.6f;
+        public AudioSource narrador;
+        public AudioClip vozBienvenida;
+        public AudioClip vozCierre;
 
         readonly HashSet<string> visitados = new HashSet<string>();
         ContenidoMuseo contenido;
-        bool iniciado, silencio;
-        Coroutine temporizador;
+        bool iniciado, silencio, cierreMostrado;
+        Pieza activa;
+        Coroutine secuencia;
 
         void Start()
         {
@@ -57,6 +70,7 @@ namespace Micromuseo
             AudioListener.volume = 1f;
             ambiente.Play();
             MostrarBienvenida();
+            Narrar(vozBienvenida, 1f);
         }
 
         /// <summary>Vuelca los textos de contenido.json en piezas, paneles y botones.</summary>
@@ -77,19 +91,34 @@ namespace Micromuseo
             ActualizarProgreso();
         }
 
+        /// <summary>Llena la ficha central con la información de una pieza (también se usa para capturas).</summary>
+        public void MostrarFicha(Pieza p)
+        {
+            fichaTitulo.text = p.Info.titulo;
+            fichaSubtitulo.text = p.Info.subtitulo;
+            fichaSubtitulo.color = p.Acento;
+            fichaTexto.text = p.Info.texto;
+            Colores.Pintar(fichaAcento, p.Acento, Color.black);
+            ficha.SetActive(true);
+        }
+
         void MostrarBienvenida()
         {
             iniciado = false;
+            cierreMostrado = false;
             bienvenida.SetActive(true);
             btnComenzar.Activo(true);
             cierre.SetActive(false);
             btnOtraVez.Activo(false);
+            ficha.SetActive(false);
+            aroEscenario.SetActive(false);
             foreach (var p in piezas) p.Seleccionable(false);
             ActualizarProgreso();
         }
 
         public void Comenzar()
         {
+            Callar();
             sfxClic.Play();
             iniciado = true;
             bienvenida.SetActive(false);
@@ -99,40 +128,77 @@ namespace Micromuseo
 
         void Seleccionar(Pieza pieza)
         {
-            if (!iniciado) return;
-            foreach (var p in piezas)
-            {
-                if (p == pieza) p.Activar(); else p.OcultarFicha();
-            }
+            if (!iniciado || cierreMostrado || pieza == activa) return;
+            if (activa) activa.Regresar();
+            activa = pieza;
+
+            pieza.VolarAlCentro(escenario.position + Vector3.down * 0.2f);
+            Colores.Pintar(aroEscenario.GetComponent<Renderer>(), pieza.Acento, pieza.Acento * 0.8f);
+            aroEscenario.SetActive(true);
+            ficha.SetActive(false);
+
+            if (secuencia != null) StopCoroutine(secuencia);
+            secuencia = StartCoroutine(PresentarPieza(pieza));
 
             // Cada pieza cuenta una sola vez: HashSet.Add devuelve false si ya estaba
-            if (!visitados.Add(pieza.id)) return;
-            ActualizarProgreso();
+            if (visitados.Add(pieza.id)) ActualizarProgreso();
+        }
+
+        IEnumerator PresentarPieza(Pieza pieza)
+        {
+            Callar();
+            yield return new WaitForSeconds(1.1f); // el modelo termina de llegar
+            MostrarFicha(pieza);
+            yield return new WaitForSeconds(0.2f);
+            narrador.clip = pieza.voz;
+            narrador.Play();
+            // al terminar la narración de la última pieza nueva aparece el cierre
+            yield return new WaitWhile(() => narrador.isPlaying);
+            secuencia = null;
             if (visitados.Count == piezas.Length)
             {
-                if (temporizador != null) StopCoroutine(temporizador);
-                temporizador = StartCoroutine(MostrarCierreTras(esperaCierre));
+                yield return new WaitForSeconds(0.7f);
+                MostrarCierre();
             }
         }
 
-        IEnumerator MostrarCierreTras(float segundos)
+        void MostrarCierre()
         {
-            yield return new WaitForSeconds(segundos);
-            temporizador = null;
-            if (visitados.Count != piezas.Length) yield break;
-            foreach (var p in piezas) p.OcultarFicha();
+            if (cierreMostrado) return;
+            cierreMostrado = true;
+            if (activa) activa.Regresar();
+            activa = null;
+            ficha.SetActive(false);
+            aroEscenario.SetActive(false);
+            foreach (var p in piezas) p.Seleccionable(false);
             cierre.SetActive(true);
             btnOtraVez.Activo(true);
             sfxCierre.Play();
+            Narrar(vozCierre, 1.8f);
         }
 
         public void Reiniciar()
         {
-            if (temporizador != null) { StopCoroutine(temporizador); temporizador = null; }
+            if (secuencia != null) { StopCoroutine(secuencia); secuencia = null; }
+            Callar();
             sfxClic.Play();
             visitados.Clear();
+            activa = null;
             foreach (var p in piezas) p.Restablecer();
             MostrarBienvenida();
+            Narrar(vozBienvenida, 0.6f);
+        }
+
+        void Callar()
+        {
+            narrador.Stop();
+        }
+
+        void Narrar(AudioClip clip, float retraso)
+        {
+            narrador.Stop();
+            narrador.clip = clip;
+            narrador.PlayDelayed(retraso);
         }
 
         public void AlternarSonido()
