@@ -22,5 +22,5 @@ Formato: fecha | plataforma | problema o decisión | solución o cambio | result
 | 2026-11-29 | Ambas | Lectura en voz alta | Narraciones pregrabadas con voz neuronal es-MX; el cierre aparece al terminar la narración de la tercera pieza | Pendiente |
 | 2026-11-29 | Unity | Reutilizar los mismos .glb que la web | Paquete glTFast 6.21 en lugar de convertir a FBX | Pendiente |
 | 2026-11-29 | Web | Mancha en forma de abanico sobre los pedestales | Cilindro de mármol sin tapas (la textura se estiraba en la tapa) | Pendiente |
-| | | **[Primera prueba en el visor: anotar aquí lo que cambió]** | | |
-| | | **[Mejora realizada después de la primera prueba inmersiva]** | | |
+| 2026-11-30 | Unity | Primera prueba en el Quest 2: depuración USB aceptada, APK instalado con `adb`, OpenXR inicia bien | — | La sala, las piezas y los paneles se ven en los lentes |
+| 2026-11-30 | Unity | **Mejora tras la primera prueba inmersiva:** la persona aparecía debajo del piso (modo de altura «sin especificar» y piso del límite del Quest mal calibrado) | XR Origin en modo *Device* con la vista fija a 1.40 m; se recentra manteniendo el botón Meta | [Anotar cómo se ve ahora] |

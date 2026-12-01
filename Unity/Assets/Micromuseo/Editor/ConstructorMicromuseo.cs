@@ -128,6 +128,17 @@ namespace Micromuseo.EditorMuseo
                     t.gameObject.SetActive(false);
             }
 
+            // Altura fija a 1.40 m (modo Device): no depende del piso guardado en el límite del Quest,
+            // que si está mal calibrado deja a la persona debajo del piso. Recentrar: mantener el botón Meta.
+            foreach (var c in rig.GetComponentsInChildren<MonoBehaviour>(true))
+            {
+                if (c == null || c.GetType().Name != "XROrigin") continue;
+                var so = new SerializedObject(c);
+                so.FindProperty("m_RequestedTrackingOriginMode").enumValueIndex = 1; // Device
+                so.FindProperty("m_CameraYOffset").floatValue = 1.4f;
+                so.ApplyModifiedPropertiesWithoutUndo();
+            }
+
             var cam = rig.GetComponentInChildren<Camera>(true);
             if (cam)
             {
