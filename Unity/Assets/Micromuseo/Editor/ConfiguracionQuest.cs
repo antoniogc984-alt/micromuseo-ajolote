@@ -42,6 +42,16 @@ namespace Micromuseo.EditorMuseo
             EditorUserBuildSettings.androidBuildSubtarget = MobileTextureSubtarget.ASTC;
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
 
+            // El XR Interaction Toolkit lee los controles con el Input System nuevo (1 = solo Input System)
+            var ajustesJugador = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset")[0]);
+            var manejo = ajustesJugador.FindProperty("activeInputHandler");
+            if (manejo != null && manejo.intValue != 1)
+            {
+                manejo.intValue = 1;
+                ajustesJugador.ApplyModifiedPropertiesWithoutUndo();
+                Debug.LogWarning("[Micromuseo] Se activó el Input System; reinicia Unity antes de compilar.");
+            }
+
             ActivarOpenXR(BuildTargetGroup.Android);
             ActivarOpenXR(BuildTargetGroup.Standalone); // para probar en el editor con Quest Link o el simulador
 
